@@ -15,6 +15,9 @@ import (
 	"github.com/urbit/udi.urbit.org/internal/metrics"
 )
 
+// Bump when site content changes; keep builds reproducible and metric dates separate.
+const siteUpdatedDate = "02 Dec 2026"
+
 // CoreRepository is a stable template-facing core repository row.
 type CoreRepository struct {
 	Name    string
@@ -94,18 +97,18 @@ func pageData(snapshot metrics.Snapshot) PageData {
 	}
 	sort.Slice(repositories, func(i, j int) bool { return repositories[i].Name < repositories[j].Name })
 	data := PageData{Snapshot: snapshot, CoreRepositories: repositories, IsDraft: snapshot.Status == metrics.StatusDraft}
+	data.FooterStatus = "Site updated " + siteUpdatedDate + " / methodology v" + snapshot.MethodologyVersion
 	if data.IsDraft {
 		data.Freshness = "Awaiting first data refresh"
-		data.FooterStatus = "Data draft / methodology v" + snapshot.MethodologyVersion
+		data.FooterStatus = "Data draft / " + data.FooterStatus
 		return data
 	}
 	measuredAt, err := time.Parse(time.RFC3339, snapshot.GeneratedAt)
 	if err == nil {
-		data.Freshness = "Updated " + measuredAt.UTC().Format("02 Jan 2006")
+		data.Freshness = "Data updated " + measuredAt.UTC().Format("02 Jan 2006")
 	} else {
-		data.Freshness = "Updated " + snapshot.GeneratedAt
+		data.Freshness = "Data updated " + snapshot.GeneratedAt
 	}
-	data.FooterStatus = data.Freshness + " / methodology v" + snapshot.MethodologyVersion
 	return data
 }
 
