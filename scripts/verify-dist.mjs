@@ -40,7 +40,7 @@ const PAGE_MARKERS = new Map([
   ]],
   ["dist/donate/index.html", [
     "Contributing non-cash donations?",
-    "mailto:donations@urbit.org",
+    "mailto:kenny@urbit.org",
     "Support Urbit financially.",
     "<stripe-buy-button",
   ]],
