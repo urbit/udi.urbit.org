@@ -33,6 +33,8 @@ dist/
 
 `dist/` is committed because it is the exact static artifact published by Vercel. After changing templates, styles, assets, or data, rebuild and commit the corresponding `dist/` changes. CI rebuilds the artifact and rejects stale output.
 
+The overview and donation footers display the site content update date from `siteUpdatedDate` in `internal/site/build.go`; bump it when changing site content. The network section and methodology page separately show the metric snapshot's actual collection date as “Data updated.”
+
 Preview it locally:
 
 ```bash
