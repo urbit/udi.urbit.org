@@ -47,7 +47,7 @@ async function fixture(t) {
 <body class="method-page"><h1>How the numbers are counted.</h1><p>Methodology v1</p></body>
 `);
   await write(root, "dist/donate/index.html", `<!doctype html>
-<h2>Contributing non-cash donations?</h2><a href="mailto:donations@urbit.org">Contact us</a>
+<h2>Contributing non-cash donations?</h2><a href="mailto:kenny@urbit.org">Contact us</a>
 <h2>Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button>
 `);
   return root;

@@ -105,7 +105,7 @@ func TestProductionTemplatesRenderMetricReferences(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Contributing non-cash donations?",
-		`href="mailto:donations@urbit.org?subject=`,
+		`href="mailto:kenny@urbit.org?subject=`,
 		"Support Urbit financially.",
 		`<script async src="https://js.stripe.com/v3/buy-button.js"></script>`,
 		"<stripe-buy-button",
