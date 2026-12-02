@@ -30,7 +30,7 @@ type PageData struct {
 	FooterStatus     string
 }
 
-// Build validates the snapshot, renders index.html, and copies static assets.
+// Build validates the snapshot, renders the HTML pages, and copies static assets.
 func Build(root, output string, snapshot metrics.Snapshot) error {
 	if err := snapshot.Validate(); err != nil {
 		return fmt.Errorf("build site with invalid snapshot: %w", err)
@@ -50,6 +50,9 @@ func Build(root, output string, snapshot metrics.Snapshot) error {
 		return err
 	}
 	if err := renderPage(filepath.Join(source, "methodology.html.tmpl"), filepath.Join(temporary, "methodology", "index.html"), data); err != nil {
+		return err
+	}
+	if err := renderPage(filepath.Join(source, "donate.html.tmpl"), filepath.Join(temporary, "donate", "index.html"), data); err != nil {
 		return err
 	}
 	if err := metrics.WriteAtomic(filepath.Join(temporary, "data", "latest.json"), snapshot); err != nil {

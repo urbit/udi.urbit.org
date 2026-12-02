@@ -46,6 +46,10 @@ async function fixture(t) {
   await write(root, "dist/methodology/index.html", `<!doctype html>
 <body class="method-page"><h1>How the numbers are counted.</h1><p>Methodology v1</p></body>
 `);
+  await write(root, "dist/donate/index.html", `<!doctype html>
+<h2>Contributing non-cash donations?</h2><a href="mailto:donations@urbit.org">Contact us</a>
+<h2>Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button>
+`);
   return root;
 }
 
@@ -53,7 +57,7 @@ test("verifyDist accepts a complete synchronized artifact", async (t) => {
   const root = await fixture(t);
   const result = await verifyDist(root);
   assert.deepEqual(result, {
-    files: 9,
+    files: 10,
     generatedAt: "2026-08-13T17:43:22Z",
     status: "complete",
   });

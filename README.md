@@ -2,7 +2,7 @@
 
 Source for `udi.urbit.org`, its public GitHub ecosystem metrics, and published technical reports.
 
-The project is intentionally static. A Go command collects and validates aggregate GitHub data, then renders a dependency-free HTML/CSS site into `dist/`. The deployed site requires no server, database, or client-side JavaScript runtime.
+The project is intentionally static. A Go command collects and validates aggregate GitHub data, then renders a dependency-free HTML/CSS site into `dist/`. The deployed site requires no server or database. The only client-side JavaScript is Stripe's hosted buy-button script on `/donate/`; all first-party pages remain plain HTML/CSS.
 
 ## Status
 
@@ -233,7 +233,7 @@ dist/                    generated, committed Vercel artifact
 vercel.json              static deployment configuration
 ```
 
-The build renders both the overview and the concise public methodology page. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
+The build renders the overview, the concise public methodology page, and the donation page (`/donate/`). The donation page embeds a Stripe Buy Button backed by an existing Stripe Payment Link; set its `buy-button-id` and `publishable-key` in `site/donate.html.tmpl` from the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
 
 ## Vercel Deployment
 

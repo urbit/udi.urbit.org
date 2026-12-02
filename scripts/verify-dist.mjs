@@ -16,6 +16,7 @@ const EXPECTED_DIST_FILES = [
   "assets/fonts/OFL.txt",
   "assets/fonts/SpaceMono-Regular.ttf",
   "data/latest.json",
+  "donate/index.html",
   "favicon.svg",
   "index.html",
   "methodology/index.html",
@@ -36,6 +37,12 @@ const PAGE_MARKERS = new Map([
     "How the numbers are counted.",
     'class="method-page"',
     "Methodology v",
+  ]],
+  ["dist/donate/index.html", [
+    "Contributing non-cash donations?",
+    "mailto:donations@urbit.org",
+    "Support Urbit financially.",
+    "<stripe-buy-button",
   ]],
 ]);
 
