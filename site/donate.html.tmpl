@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Support the Urbit Development Institute with a financial or non-cash donation.">
+  <title>Donate — Urbit Development Institute</title>
+  <link rel="canonical" href="https://udi.urbit.org/donate/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+</head>
+<body class="method-page donate-page">
+  <a class="skip-link" href="#donate-content">Skip to donation options</a>
+
+  <header class="method-header">
+    <a class="method-header__brand" href="/">Urbit Development Institute</a>
+    <a class="method-header__back" href="/"><span aria-hidden="true">←</span> Back to overview</a>
+  </header>
+
+  <main class="method-main" id="donate-content">
+    <div class="method-hero">
+      <p class="method-kicker">Contribute / donate</p>
+      <h1>Support the Institute.</h1>
+      <p class="method-lede">Donations fund durable, open research and development for the Urbit stack.</p>
+    </div>
+
+    <section class="method-section" aria-labelledby="non-cash-title">
+      <div class="method-section__label"><span>01</span><span>Non-cash</span></div>
+      <div class="donate-cta">
+        <h2 id="non-cash-title">Contributing non-cash donations?</h2>
+        <a class="donate" href="mailto:donations@urbit.org?subject=Non-cash%20donation%20to%20the%20Urbit%20Development%20Institute">Contact us <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="method-section" aria-labelledby="financial-title">
+      <div class="method-section__label"><span>02</span><span>Financial</span></div>
+      <div class="donate-cta">
+        <h2 id="financial-title">Support Urbit financially.</h2>
+        <!-- Stripe Dashboard → Payment Links → (donation link) → Buy button → copy both values. -->
+        <stripe-buy-button
+          buy-button-id="buy_btn_1Ui5CCE5gv2UmLtJXDKONGw8"
+          publishable-key="pk_live_51UaJHzE5gv2UmLtJrg04mASLTdNnY9ae1NBqzm5GcvGJ6zydiVoZLaPiAZHBSh5SxLuWc7QbjPkUIaiYMVUo4vL100nfb6kuPe"
+        </stripe-buy-button>
+        <noscript><p>Card donations require JavaScript. You can also email <a href="mailto:donations@urbit.org">donations@urbit.org</a>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="method-footer">
+    <p>Urbit Development Institute</p>
+    <p><a href="https://urbit.org" target="_blank" rel="noopener noreferrer">urbit.org<span aria-hidden="true">↗</span></a></p>
+    <p>{{.FooterStatus}}</p>
+  </footer>
+</body>
+</html>

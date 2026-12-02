@@ -13,6 +13,7 @@ func TestBuildRendersDraftAndCopiesAssets(t *testing.T) {
 	root := t.TempDir()
 	write(t, filepath.Join(root, "site", "index.html.tmpl"), `<p>{{formatCount .Snapshot.Metrics.ActiveContributors}}</p><p>{{.Freshness}}</p>{{if .IsDraft}}<p>draft</p>{{end}}`)
 	write(t, filepath.Join(root, "site", "methodology.html.tmpl"), `<p>Methodology {{.Snapshot.MethodologyVersion}}</p>`)
+	write(t, filepath.Join(root, "site", "donate.html.tmpl"), `<p>Donate {{.FooterStatus}}</p>`)
 	write(t, filepath.Join(root, "site", "styles.css"), `body{color:#3f3f3f}`)
 	output := filepath.Join(root, "dist")
 	if err := Build(root, output, metrics.DraftSnapshot()); err != nil {
@@ -39,6 +40,13 @@ func TestBuildRendersDraftAndCopiesAssets(t *testing.T) {
 	}
 	if !strings.Contains(string(methodology), "Methodology 2026-08-12.1") {
 		t.Errorf("methodology page missing snapshot version: %s", methodology)
+	}
+	donate, err := os.ReadFile(filepath.Join(output, "donate", "index.html"))
+	if err != nil {
+		t.Fatalf("rendered donate page: %v", err)
+	}
+	if !strings.Contains(string(donate), "Donate Data draft") {
+		t.Errorf("donate page missing footer status: %s", donate)
 	}
 }
 
@@ -79,6 +87,9 @@ func TestProductionTemplatesRenderMetricReferences(t *testing.T) {
 			t.Errorf("index.html missing site content %q", want)
 		}
 	}
+	if !strings.Contains(string(page), `<a class="donate" href="/donate/">Donate`) {
+		t.Error("index.html contribute section does not link to /donate/")
+	}
 	methodology, err := os.ReadFile(filepath.Join(output, "methodology", "index.html"))
 	if err != nil {
 		t.Fatal(err)
@@ -86,6 +97,21 @@ func TestProductionTemplatesRenderMetricReferences(t *testing.T) {
 	for _, want := range []string{"How the numbers are counted.", "Active contributor", "Methodology v2026-08-12.1"} {
 		if !strings.Contains(string(methodology), want) {
 			t.Errorf("methodology/index.html missing %q", want)
+		}
+	}
+	donate, err := os.ReadFile(filepath.Join(output, "donate", "index.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		"Contributing non-cash donations?",
+		`href="mailto:donations@urbit.org?subject=`,
+		"Support Urbit financially.",
+		`<script async src="https://js.stripe.com/v3/buy-button.js"></script>`,
+		"<stripe-buy-button",
+	} {
+		if !strings.Contains(string(donate), want) {
+			t.Errorf("donate/index.html missing %q", want)
 		}
 	}
 }
