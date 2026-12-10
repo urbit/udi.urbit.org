@@ -52,11 +52,10 @@ func Build(root, output string, snapshot metrics.Snapshot) error {
 	if err := renderPage(filepath.Join(source, "index.html.tmpl"), filepath.Join(temporary, "index.html"), data); err != nil {
 		return err
 	}
-	if err := renderPage(filepath.Join(source, "methodology.html.tmpl"), filepath.Join(temporary, "methodology", "index.html"), data); err != nil {
-		return err
-	}
-	if err := renderPage(filepath.Join(source, "donate.html.tmpl"), filepath.Join(temporary, "donate", "index.html"), data); err != nil {
-		return err
+	for _, route := range []string{"methodology", "donate", "reports", "contribute"} {
+		if err := renderPage(filepath.Join(source, route+".html.tmpl"), filepath.Join(temporary, route, "index.html"), data); err != nil {
+			return err
+		}
 	}
 	if err := metrics.WriteAtomic(filepath.Join(temporary, "data", "latest.json"), snapshot); err != nil {
 		return fmt.Errorf("write public metric snapshot: %w", err)

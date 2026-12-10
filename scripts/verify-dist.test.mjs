@@ -7,7 +7,7 @@ import test from "node:test";
 import { verifyDist } from "./verify-dist.mjs";
 
 const STATIC_FILES = new Map([
-  ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/">Donate</a><script type="module" src="./planner.mjs"></script>'],
+  ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/#stripe">Donate</a><script type="module" src="./planner.mjs"></script>'],
   ["tax-planner/planner.css", ".planner-page { color: var(--ink); }"],
   ["tax-planner/model.mjs", 'export const defaults = {};'],
   ["tax-planner/planner.mjs", 'import { defaults } from "./model.mjs";'],
@@ -45,14 +45,20 @@ async function fixture(t) {
 
   await write(root, "dist/index.html", `<!doctype html>
 <title>Urbit Development Institute</title>
-<main><section id="mission"></section><section id="network"></section><section id="reports"></section><section id="contribute"></section></main>
+<main>${["about", "mission", "initiatives", "roadmap", "reports", "support", "community-stats"].map(id => `<section id="${id}"></section>`).join("")}</main>
 `);
   await write(root, "dist/methodology/index.html", `<!doctype html>
 <body class="method-page"><h1>How the numbers are counted.</h1><p>Methodology v1</p></body>
 `);
   await write(root, "dist/donate/index.html", `<!doctype html>
 <h2>Contributing non-cash donations?</h2><a href="mailto:kenny@urbit.org">Contact us</a>
-<h2>Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button><a href="/tax-planner/">Planner</a>
+<h2 id="stripe">Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button><a href="/tax-planner/">Planner</a>
+`);
+  await write(root, "dist/reports/index.html", `<!doctype html>
+<h1>Azimuth security audit</h1><a href="https://ustj.urbit.org">Journal</a>
+`);
+  await write(root, "dist/contribute/index.html", `<!doctype html>
+<section id="how-to"></section><section id="ai-inference"></section><section id="community-projects"></section><a href="mailto:kenny@urbit.org">Contact</a>
 `);
   return root;
 }
@@ -61,7 +67,7 @@ test("verifyDist accepts a complete synchronized artifact", async (t) => {
   const root = await fixture(t);
   const result = await verifyDist(root);
   assert.deepEqual(result, {
-    files: 14,
+    files: 16,
     generatedAt: "2026-08-13T17:43:22Z",
     status: "complete",
   });

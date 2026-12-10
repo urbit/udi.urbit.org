@@ -33,7 +33,7 @@ dist/
 
 `dist/` is committed because it is the exact static artifact published by Vercel. After changing templates, styles, assets, or data, rebuild and commit the corresponding `dist/` changes. CI rebuilds the artifact and rejects stale output.
 
-The overview and donation footers display the site content update date from `siteUpdatedDate` in `internal/site/build.go`; bump it when changing site content. The network section and methodology page separately show the metric snapshot's actual collection date as “Data updated.”
+The page footers display the site content update date from `siteUpdatedDate` in `internal/site/build.go`; bump it when changing site content. The Community Stats section and methodology page separately show the metric snapshot's actual collection date as “Data updated.”
 
 Preview it locally:
 
@@ -173,7 +173,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 Open `http://127.0.0.1:4173`, then review:
 
-- the three ecosystem headline metrics;
+- the two displayed ecosystem headline metrics (active repositories and all-time contributors);
 - the `urbit/urbit` and `urbit/vere` breakdowns;
 - the update date;
 - `data/latest.json` and the dated history diff.
@@ -241,7 +241,9 @@ dist/                    generated, committed Vercel artifact
 vercel.json              static deployment configuration
 ```
 
-The build renders the overview, the concise public methodology page, and the donation page (`/donate/`). The donation page embeds a Stripe Buy Button backed by an existing Stripe Payment Link; set its `buy-button-id` and `publishable-key` in `site/donate.html.tmpl` from the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
+The build renders the homepage, `/reports/`, `/contribute/`, `/donate/`, and `/methodology/`, and copies the calculator to `/tax-planner/`. Support is a homepage section; the content pages use top-level routes. The displayed community metrics are active repositories and all-time contributors; the collector's snapshot schema is unchanged.
+
+Every page has a Donate button pointing to `/donate/#stripe`. The donation page embeds a Stripe Buy Button backed by an existing Stripe Payment Link; set its `buy-button-id` and `publishable-key` in `site/donate.html.tmpl` from the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. Crypto, special gifts, AI inference, and community project inquiries use UDI's existing contact address until dedicated contribution links are available. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
 
 ## Vercel Deployment
 
