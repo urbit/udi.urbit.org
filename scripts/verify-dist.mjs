@@ -11,6 +11,7 @@ const STATIC_COPIES = new Map([
   ["site/assets/fonts/OFL.txt", "dist/assets/fonts/OFL.txt"],
   ["data/latest.json", "dist/data/latest.json"],
   ["site/tax-planner/index.html", "dist/tax-planner/index.html"],
+  ["site/tax-planner/planner.css", "dist/tax-planner/planner.css"],
   ["site/tax-planner/model.mjs", "dist/tax-planner/model.mjs"],
   ["site/tax-planner/planner.mjs", "dist/tax-planner/planner.mjs"],
 ]);
@@ -28,6 +29,7 @@ const EXPECTED_DIST_FILES = [
   "styles.css",
   "tax-planner/index.html",
   "tax-planner/model.mjs",
+  "tax-planner/planner.css",
   "tax-planner/planner.mjs",
 ];
 

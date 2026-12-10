@@ -19,12 +19,12 @@ import { defaults, runModel, validateInputs, warningsFor, forecastCsv } from './
   }
   function createSvg(tag,attrs,parent){const item=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs||{}))item.setAttribute(k,v);parent.appendChild(item);return item;}
   function plotChart(model){const svg=el('chart');svg.replaceChildren();const rows=model.rows;const W=780,H=245,left=64,right=15,top=19,bottom=35,w=W-left-right,h=H-top-bottom;const all=[...rows.map(r=>r.carry),...rows.map(r=>r.hold.stCarry+r.hold.ltCarry),0],max=Math.max(1000,...all)*1.13;const x=i=>left+(rows.length===1?0:i/(rows.length-1))*w,y=v=>top+h-(v/max)*h;
-    for(let i=0;i<=4;i++){const val=max*i/4,yy=y(val);createSvg('line',{x1:left,y1:yy,x2:W-right,y2:yy,stroke:'#e5e7dd','stroke-width':1},svg);const text=createSvg('text',{x:left-11,y:yy+4,'text-anchor':'end',fill:'#7e8375','font-size':12},svg);text.textContent=val>=1000?'$'+Math.round(val/1000)+'k':'$'+Math.round(val);}
-    rows.forEach((r,i)=>{if(rows.length>10&&i%2&&i!==rows.length-1)return;const text=createSvg('text',{x:x(i),y:H-11,'text-anchor':'middle',fill:'#7e8375','font-size':12},svg);text.textContent=r.year;});
+    for(let i=0;i<=4;i++){const val=max*i/4,yy=y(val);createSvg('line',{x1:left,y1:yy,x2:W-right,y2:yy,stroke:'var(--line)','stroke-width':1},svg);const text=createSvg('text',{x:left-11,y:yy+4,'text-anchor':'end',fill:'var(--ink)','font-size':12},svg);text.textContent=val>=1000?'$'+Math.round(val/1000)+'k':'$'+Math.round(val);}
+    rows.forEach((r,i)=>{if(rows.length>10&&i%2&&i!==rows.length-1)return;const text=createSvg('text',{x:x(i),y:H-11,'text-anchor':'middle',fill:'var(--ink)','font-size':12},svg);text.textContent=r.year;});
     function path(fn){return rows.map((r,i)=>(i===0?'M':'L')+x(i).toFixed(1)+' '+y(fn(r)).toFixed(1)).join(' ');}
-    createSvg('path',{d:path(r=>r.hold.stCarry+r.hold.ltCarry),fill:'none',stroke:'#b5baa4','stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':'6 6'},svg);
-    createSvg('path',{d:path(r=>r.carry),fill:'none',stroke:'#5e604c','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
-    rows.forEach((r,i)=>{createSvg('circle',{cx:x(i),cy:y(r.carry),r:3.5,fill:'#5e604c',stroke:'#fff','stroke-width':1.1},svg);});
+    createSvg('path',{d:path(r=>r.hold.stCarry+r.hold.ltCarry),fill:'none',stroke:'var(--line)','stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':'6 6'},svg);
+    createSvg('path',{d:path(r=>r.carry),fill:'none',stroke:'var(--ink)','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+    rows.forEach((r,i)=>{createSvg('circle',{cx:x(i),cy:y(r.carry),r:3.5,fill:'var(--ink)',stroke:'var(--paper)','stroke-width':1.1},svg);});
   }
   function renderFutureRows(){const grid=el('futureRows');grid.querySelectorAll('.year-data').forEach(n=>n.remove());for(const year of years.filter(year=>year<2026+Number(el('horizon').value))){const y=document.createElement('div');y.className='year year-data';y.textContent=year;const a=document.createElement('div');a.className='money-input year-data';const b=document.createElement('div');b.className='money-input year-data';for(const [kind,container] of [['st',a],['lt',b]]){const inp=document.createElement('input');inp.className='input';inp.type='number';inp.step='0.01';inp.setAttribute('aria-label',year+' '+kind+' net capital gain or loss');inp.value=future[year][kind];inp.dataset.year=year;inp.dataset.kind=kind;container.appendChild(inp);}grid.append(y,a,b);} }
   let lastModel;

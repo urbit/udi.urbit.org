@@ -8,6 +8,7 @@ import { verifyDist } from "./verify-dist.mjs";
 
 const STATIC_FILES = new Map([
   ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/">Donate</a><script type="module" src="./planner.mjs"></script>'],
+  ["tax-planner/planner.css", ".planner-page { color: var(--ink); }"],
   ["tax-planner/model.mjs", 'export const defaults = {};'],
   ["tax-planner/planner.mjs", 'import { defaults } from "./model.mjs";'],
   ["styles.css", "body { color: #3f3f3f; }\n"],
@@ -60,7 +61,7 @@ test("verifyDist accepts a complete synchronized artifact", async (t) => {
   const root = await fixture(t);
   const result = await verifyDist(root);
   assert.deepEqual(result, {
-    files: 13,
+    files: 14,
     generatedAt: "2026-08-13T17:43:22Z",
     status: "complete",
   });

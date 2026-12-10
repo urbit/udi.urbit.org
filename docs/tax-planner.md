@@ -13,7 +13,8 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 Open `http://127.0.0.1:4173/tax-planner/`. After editing sources, rebuild and refresh. The calculator needs no API keys, database, package installation, or external JavaScript libraries. ES modules require HTTP hosting; opening the HTML file directly with `file://` is not supported.
 
-- `site/tax-planner/index.html`: markup, styles, navigation, explanatory copy.
+- `site/tax-planner/index.html`: markup, navigation, explanatory copy.
+- `site/tax-planner/planner.css`: calculator layout and controls, using the shared `/styles.css` font, palette, header, and footer.
 - `site/tax-planner/model.mjs`: calculation model, validation, warnings, CSV serialization.
 - `site/tax-planner/planner.mjs`: form events, results, chart, downloads, embed height.
 - `scripts/tax-planner*.test.mjs`: model and event-wiring regressions.
