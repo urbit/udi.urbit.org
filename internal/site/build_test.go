@@ -116,7 +116,7 @@ func TestProductionTemplatesRenderMetricReferences(t *testing.T) {
 			t.Errorf("donate/index.html missing %q", want)
 		}
 	}
-	for _, name := range []string{"index.html", "model.mjs", "planner.mjs"} {
+	for _, name := range []string{"index.html", "planner.css", "model.mjs", "planner.mjs"} {
 		source, err := os.ReadFile(filepath.Join(root, "site", "tax-planner", name))
 		if err != nil {
 			t.Fatal(err)
