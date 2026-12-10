@@ -1,107 +1,263 @@
-# Tax-Loss Harvesting & Charitable Giving Planner (2026) — V4
+# Urbit Development Institute
 
-A standalone, embeddable browser-only educational calculator for a qualifying U.S. public charity's donation information site. It models investment capital assets generally; the inputs and calculation engine are not specific to Urbit stars.
+Source for `udi.urbit.org`, its public GitHub ecosystem metrics, and published technical reports.
 
-## Files
+The project is intentionally static. A Go command collects and validates aggregate GitHub data, then renders a dependency-free HTML/CSS site into `dist/`. The deployed site requires no server or database. The donation page uses Stripe's hosted Buy Button. The browser-only calculator at `/tax-planner/` uses first-party JavaScript modules and does not send or store financial inputs.
 
-- `tax-giving-widget.html`: one self-contained calculator (HTML, CSS, JavaScript; no dependencies or backend).
-- `index.html`: a demonstration page that embeds the calculator in an automatically resizing iframe.
+## Status
 
-## Try it locally
+The GitHub repository, Urbit-team Vercel project, and `udi.urbit.org` domain are configured.
 
-Unzip the package, then double-click `index.html` to test the embedded version, or open `tax-giving-widget.html` directly. For a realistic test of hosting, from the extracted folder run:
+The checked-in `data/latest.json` is the latest validated complete snapshot. A draft snapshot uses JSON `null` values, which the site renders as em dashes rather than inventing numbers.
+
+## Requirements
+
+- Arch Linux / Omarchy
+- Go 1.23+
+- Node.js 22+ for artifact verification
+- Python 3 for the documented local static server
+- A GitHub token only when refreshing metrics
+
+## Build the Current Snapshot
 
 ```bash
-python3 -m http.server 8000
+go run ./cmd/udi build
+node scripts/verify-dist.mjs
 ```
 
-Then open http://localhost:8000/.
+Generated output:
 
-## Embed on a static website
-
-Upload `tax-giving-widget.html` to your website, then use:
-
-```html
-<iframe
-  id="tax-giving-embed"
-  title="Tax-Loss Harvesting & Charitable Giving Planner"
-  src="/tax-giving-widget.html"
-  loading="lazy"
-  style="width:100%;height:1450px;border:0;border-radius:14px"
-></iframe>
-<script>
-  const calculator = document.getElementById('tax-giving-embed');
-  window.addEventListener('message', (event) => {
-    if (event.source !== calculator.contentWindow || event.origin !== location.origin) return;
-    if (event.data?.type === 'tax-giving-widget-height' && Number.isFinite(event.data.height)) {
-      calculator.style.height = Math.max(650, Math.min(10000, Math.ceil(event.data.height) + 12)) + 'px';
-    }
-  });
-</script>
+```text
+dist/
 ```
 
-The widget posts **only its measured document height**, never financial inputs, to the parent page. If hosting the widget on a different origin, compare `event.origin` with the trusted origin of the hosted widget rather than the parent page's origin.
+`dist/` is committed because it is the exact static artifact published by Vercel. After changing templates, styles, assets, or data, rebuild and commit the corresponding `dist/` changes. CI rebuilds the artifact and rejects stale output.
 
-## New default example
+The overview and donation footers display the site content update date from `siteUpdatedDate` in `internal/site/build.go`; bump it when changing site content. The network section and methodology page separately show the metric snapshot's actual collection date as “Data updated.”
 
-| Input | Default |
-|---|---:|
-| Filing status | Single |
-| Deduction choice | Itemizing |
-| Income before capital gains/losses | $85,000 |
-| 2026 capital gains — combined, short-term and long-term | $0 |
-| Existing ST/LT capital loss carryforwards | $0 |
-| Adjusted investment basis | $21,000 |
-| Expected sale price | $1,000 |
-| Selling fees | $20 |
-| Holding period | More than one year |
-| Cash gift | 100% of **net sale proceeds = $980** |
-| Other qualifying 2026 cash gifts | $0 |
-| Other itemized deductions (editable) | $23,000 |
-| Forecast future capital gains/losses | $0 each year |
-| Forecast length | 10 years |
+Preview it locally:
 
-Illustrative current-year results with the default itemizing assumption: **$20,020 loss**, **$660 from loss harvesting**, approximately **$125 incremental tax savings from making the gift**, approximately **$785 combined 2026 tax savings**. The future forecast is undiscounted and scenario-based.
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
 
-## UX: always-simple layout with inline advanced drawers
+Then open `http://127.0.0.1:4173`.
 
-The basic calculator never disappears. There is **no global Simple/Advanced switch**. Four individually expandable sections now sit immediately below the corresponding category:
+## Tax Planner
 
-1. **2026 tax picture:** separate short-term and long-term gains, existing carryforwards, and other itemized deductions.
-2. **Investment sale:** selling expenses and holding period, with a compact visible summary of the current assumptions.
-3. **Giving:** other cash gifts.
-4. **Multi-year outlook:** annual forecast, inflation/income growth assumptions, future gain/loss inputs and CSV export. A compact cumulative forecast summary is always visible.
+The calculator source lives in `site/tax-planner/` and is copied to `dist/tax-planner/` during a build. Open `http://127.0.0.1:4173/tax-planner/` after starting the local server above. Rebuild after source edits and refresh the browser. No API keys are required for the calculator or local build.
 
-The standard deduction vs. itemizing selection remains explicit and immediately accessible (this is a different control from the removed advanced-mode switch).
+See [calculator scope, calculation references, embedding, and release checks](docs/tax-planner.md). The tax year is explicitly 2026; future-year brackets are illustrative projections.
 
-### Donation percentage behavior
+## Refresh Metrics and Build
 
-The cash gift starts at **100% of net proceeds**, with the 100% shortcut highlighted. Changing **sale price or fees automatically adjusts the gift** while a preset (None, 50%, or 100%) is selected. Typing a custom donation breaks that linkage, preserving the custom value if the sale assumptions change. Re-selecting a percentage restores automatic linkage. Resetting restores all default values and closes the advanced drawers.
+`refresh` requires an authenticated token because repository discovery and language checks exceed GitHub's unauthenticated public rate limit. The command automatically loads `GITHUB_TOKEN` from the repository's local `.env` file. A value already exported by the shell takes precedence.
 
-## Scope and important limitations
+### 1. Create a least-privilege GitHub token
 
-- Estimates U.S. federal individual income tax for recognized capital losses on investment assets and qualifying cash donations to eligible public charities. The donor must verify their asset classification, eligible charity, tax basis and transaction specifics.
-- Generally offsets capital gains first, then up to $3,000 ($1,500 married filing separately) of ordinary income per year; separate short-/long-term balances can carry forward without a fixed expiration date.
-- Itemizer model uses 2026 0.5%-of-AGI charitable floor, general 60%-of-AGI cash ceiling, and a high-bracket deduction limitation approximation. Non-itemizer model uses the 2026 eligible cash-gift deduction ($1,000, or $2,000 married filing jointly) in addition to the standard deduction. The selected choice controls 2026; future years use the lower projected tax treatment.
-- Models a simplified five-year charitable carryforward for amounts over the donation ceiling, omitting special interactions, including some floor-related carryovers. Future tax brackets are **illustrative inflation projections from 2026**, not published law.
-- Omits state/local taxes, AMT, tax credits, full capital-gain stacking cases, qualified dividends, detailed NIIT, capital asset nonrecognition/wash-sale/related-party issues, direct in-kind donations, portfolio performance, and a true baseline future sale. It does not simulate detailed filing-level tax returns.
-- **Tax savings do not imply that giving increases the donor's after-tax wealth.** The gift's effective current-year after-tax cost shown is donation minus its additional estimated 2026 federal tax reduction; it does not account for other investment cash flows or longer-term consequences.
-- Not tax, legal or investment advice; have the tax treatment verified before public deployment or using results to make decisions.
+1. Sign in to GitHub.
+2. Open your avatar menu and select **Settings**.
+3. Open **Developer settings** at the bottom of the left sidebar.
+4. Open **Personal access tokens** → **Fine-grained tokens**.
+5. Select **Generate new token**.
+6. Use a descriptive name such as `udi-local-metrics`.
+7. Set an expiration date. Ninety days is a reasonable local-development default.
+8. Select your own account as the resource owner.
+9. Limit repository access to **Public repositories (read-only)**. If GitHub instead asks for selected repositories, a classic public-read token may be simpler because this collector reads public repositories across multiple organizations.
+10. Under **Repository permissions**, grant only:
+    - **Metadata: Read-only** — normally selected automatically;
+    - **Contents: Read-only** — needed for commits and language metadata;
+    - **Pull requests: Read-only** — needed for merged-PR authors.
+11. Do not grant write, administration, organization, workflow, package, or account permissions.
+12. Generate the token and copy it immediately. GitHub displays it only once.
 
-Official sources to review:
+GitHub's token UI and organization policies can change. If a fine-grained token cannot read public repositories belonging to multiple organizations, create a **Tokens (classic)** personal access token with a short expiration and **no scopes selected**. An unscoped classic token can authenticate public-data requests without granting private-repository access.
 
-- https://www.irs.gov/publications/p505
-- https://www.irs.gov/publications/p550
-- https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize
+### 2. Create the ignored `.env`
 
-## Privacy and deployment
+From the repository root:
 
-Financial inputs stay in the browser. The widget has no third-party analytics, network API calls, local storage or sign-up. The parent iframe listens only for a height message; clicking third-party tax reference links still navigates to those websites.
+```bash
+cp .env.example .env
+chmod 600 .env
+```
 
-If you'd like to enable a link to your nonprofit's verified donation checkout, edit the empty `CONFIG.donationUrl` near the beginning of the widget's inline JavaScript. Only an `https://` link is accepted by the built-in button logic.
+Open `.env` in your editor and replace the placeholder:
 
-## Visual theme 
+```text
+GITHUB_TOKEN=github_pat_your_actual_token_here
+```
 
-This release restyles the interface to match the *visual language* of urbit.org: olive (#5E604C), warm neutrals and charcoal, editorial italic serif headings, small monospace metadata, thin borders, minimal rounded corners, and CSS-drawn halftone/architectural circular shapes. No Urbit-branded assets, paid font files, or external images/fonts are included; all functionality remains local and self-contained.
+Do not add spaces around `=`. Quotes are optional. The real `.env` is covered by this repository's `.gitignore`; `.env.example` is safe to commit because it contains no credential.
 
-Reference: https://urbit.org/ and https://withfudge.com/share/urbit.org-design
+Confirm that Git will not include it:
+
+```bash
+git check-ignore -v .env
+```
+
+The output should identify the `.env` rule in `.gitignore`.
+
+### 3. Run the refresh
+
+```bash
+go run ./cmd/udi refresh
+```
+
+The command will:
+
+1. load `.env` without printing the token;
+2. read `config/repositories.json`;
+3. collect and validate GitHub repository and contributor aggregates;
+4. write `data/latest.json` and a dated file under `data/history/`;
+5. rebuild the static site in `dist/`.
+
+On success, the log reports candidate repositories, included repositories, active repositories, active contributors, and all-time contributors. It does not log contributor identities.
+
+## Review and Override Repository Discovery
+
+Repository discovery is separately runnable so you can audit the repository set without waiting for contributor and pull-request history:
+
+```bash
+go run ./cmd/udi discover
+```
+
+This writes:
+
+```text
+data/candidates.json
+data/candidates.md
+```
+
+`candidates.json` is the structured audit. `candidates.md` is the full human-readable list for review and copying override names. Each public candidate includes its GitHub URL, description, primary language, last push time, discovery sources, Hoon evidence, inclusion state, and exact decision. A full refresh also marks whether each included repository is active in the approved window. No contributor identities are present.
+
+Typical decision values are:
+
+- `included-hoon` — GitHub reports Hoon as the primary language or in the language-byte map;
+- `included-explicit` — manually included regardless of language;
+- `excluded-no-hoon` — discovered, eligible, but no Hoon evidence was found;
+- `excluded-fork`, `excluded-archived`, or `excluded-disabled`;
+- `excluded-explicit` — manually excluded.
+
+The source-of-truth override lists are in `config/repositories.json`:
+
+```json
+{
+  "explicitInclude": [
+    "urbit/urbit",
+    "urbit/vere",
+    "owner/repository-to-force-include"
+  ],
+  "explicitExclude": [
+    "owner/repository-to-force-exclude"
+  ]
+}
+```
+
+Rules:
+
+1. Use exact `owner/repository` names.
+2. Explicit exclusion wins if a repository appears in both lists.
+3. Include non-Hoon repositories only when they are genuinely part of the Urbit development ecosystem.
+4. Exclude mirrors, examples, abandoned repositories, and unrelated Hoon experiments when they would distort the metric.
+5. Run `go run ./cmd/udi discover` after editing overrides and review the candidate report diff.
+6. Run `go run ./cmd/udi refresh` only after the included set looks correct.
+
+The configured global search query is also in `config/repositories.json`. It currently discovers public, non-archived repositories whose GitHub-classified language is Hoon. Configured organizations are still enumerated so repositories containing some Hoon—but whose primary language is something else—can be found through their language-byte maps.
+
+### 4. Preview and review the result
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:4173`, then review:
+
+- the three ecosystem headline metrics;
+- the `urbit/urbit` and `urbit/vere` breakdowns;
+- the update date;
+- `data/latest.json` and the dated history diff.
+
+Stop the preview server with `Ctrl-C`.
+
+### 5. Rotate or remove the token
+
+Delete the local file when it is no longer needed:
+
+```bash
+rm .env
+```
+
+Revoke or regenerate the token from GitHub's **Developer settings** if it is exposed, expires, or is no longer in use.
+
+The token needs read-only access to public repository metadata, contents, commits, and pull requests. The command invokes it to:
+
+- enumerate repositories in configured Urbit-related organizations;
+- verify Hoon language evidence;
+- identify linked commit authors and merged-PR authors;
+- deduplicate authors across all included repositories;
+- produce aggregate ecosystem and core-repository metrics.
+
+The token is loaded by `internal/config/env.go`, read by `cmd/udi/main.go`, and sent only in the GitHub REST API `Authorization` header. It is never stored in snapshots or site output.
+
+If any required GitHub request, pagination sequence, core repository, or validation check fails, `data/latest.json` remains unchanged and the command exits with an error.
+
+Only one `build`, `discover`, or `refresh` command can run at a time. Concurrent commands fail immediately using the gitignored `.udi-operation.lock` file, preventing overlapping manual, cron, or CI publication.
+
+## Commands
+
+```bash
+go run ./cmd/udi build
+go run ./cmd/udi discover
+go run ./cmd/udi refresh
+go test ./...
+go vet ./...
+node --test scripts/*.test.mjs
+node scripts/verify-dist.mjs
+```
+
+Optional flags:
+
+```text
+-root PATH        repository root
+-output PATH      static output directory; defaults to dist
+-github-api URL   refresh-only GitHub API override for testing
+```
+
+## Project Structure
+
+```text
+cmd/udi/                 build and refresh CLI
+config/                  repository discovery configuration
+data/latest.json         current public aggregate snapshot
+data/history/            dated successful snapshots
+internal/github/         GitHub REST collector
+internal/metrics/        public data contract and validation
+internal/site/           static renderer
+site/                    HTML page templates, CSS, and static assets
+scripts/                 dependency-free Vercel artifact verification
+docs/methodology.md      detailed metric specification and limitations
+dist/                    generated, committed Vercel artifact
+vercel.json              static deployment configuration
+```
+
+The build renders the overview, the concise public methodology page, and the donation page (`/donate/`). The donation page embeds a Stripe Buy Button backed by an existing Stripe Payment Link; set its `buy-button-id` and `publishable-key` in `site/donate.html.tmpl` from the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
+
+## Vercel Deployment
+
+Vercel uses the **Other** framework preset, runs the dependency-free Node verifier, and publishes only `dist/`. It does not run the Go collector or renderer and does not need `GITHUB_TOKEN` or any other environment variable.
+
+The Vercel project must use:
+
+- Git repository: `urbit/udi.urbit.org`
+- Production branch: `master`
+- Root directory: repository root
+- Build and output settings: inherited from `vercel.json`
+
+Pull requests receive preview deployments through Vercel's Git integration. A merge to `master` publishes the already-validated artifact to production. Metric updates remain an operator workflow: run `go run ./cmd/udi refresh`, review both `data/` and `dist/`, and commit them together.
+
+Local CLI uploads are protected by `.vercelignore`, which excludes `.env`, lock files, local Vercel state, and interrupted-build directories. Never add `GITHUB_TOKEN` to Vercel; deployment does not use it.
+
+## Font
+
+The site uses the same Space Mono font asset as `urbit.org`. Space Mono is distributed under the SIL Open Font License 1.1, included at `site/assets/fonts/OFL.txt`.

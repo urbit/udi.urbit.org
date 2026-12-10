@@ -36,8 +36,8 @@ jobs:
       - name: Run Go static analysis
         run: go vet ./...
 
-      - name: Test artifact verifier
-        run: node --test scripts/verify-dist.test.mjs
+      - name: Test artifact verifier and tax planner
+        run: node --test scripts/*.test.mjs
 
       - name: Rebuild static artifact
         run: go run ./cmd/udi build -root . -output dist

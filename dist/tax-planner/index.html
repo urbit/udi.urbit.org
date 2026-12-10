@@ -187,9 +187,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 @media(max-width:390px){.hero h1{font-size:2.01rem}.focus-number{font-size:3.75rem}.section-header{font-size:1.20rem}.drawer-sub{max-width:42%}}
 
 </style>
+<meta name="description" content="Explore estimated 2026 federal tax effects of selling an investment at a loss and donating cash to charity. Your financial inputs stay in your browser.">
+<link rel="canonical" href="https://udi.urbit.org/tax-planner/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+.skip-link{position:absolute;left:16px;top:-100px;padding:10px;background:#fff;z-index:10}.skip-link:focus{top:12px}
+.topbar .brand a{text-decoration:none}.topbar .brand a:hover{text-decoration:underline}
+.focus-number,.horizon-kpis strong{overflow-wrap:anywhere}
+@media(max-width:950px){.grid{grid-template-columns:minmax(0,1fr)}.results{display:flex;flex-direction:column}.forecast-outer{min-width:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style>
 </head><body>
+<a class="skip-link" href="#assumptions">Skip to calculator</a>
 <div class="shell">
-<div class="topbar"><div class="brand"><span class="brand-mark"></span>DONOR PLANNING TOOLS</div><div class="security"><span class="circle"></span>Your numbers stay in your browser</div></div>
+<div class="topbar"><div class="brand"><span class="brand-mark"></span><a href="/donate/">UDI · Donation planning</a></div><div class="security"><span class="circle"></span>Your numbers stay in your browser</div></div>
 <header class="hero">
 <div class="eyebrow">2026 · U.S. federal taxes</div>
 <h1>What if you harvested a loss<br/><em>and gave some of the proceeds?</em></h1>
@@ -199,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 
 
 <div class="grid">
-<aside aria-label="Your assumptions" class="panel form-panel">
+<aside aria-label="Your assumptions" id="assumptions" tabindex="-1" class="panel form-panel">
 <section class="section">
 <h2 class="section-header"><span class="step">01</span> Your 2026 tax picture</h2>
 <div class="field"><label class="label" for="filing">Filing status</label><select class="input" id="filing"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select></div>
@@ -211,45 +222,46 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <select aria-label="Deduction selection" hidden="" id="deductionMode"><option value="standard">standard</option><option selected="" value="itemize">itemize</option></select>
 <div aria-live="polite" class="inline-message" id="deductionDescription"></div>
 </div>
-<div class="field"><label class="label" for="ordinary">Income before capital gains/losses</label><div class="money"><input class="input" id="ordinary" min="0" step="1000" type="number" value="85000"/></div><p class="help">Approximate 2026 adjusted income excluding the capital gains entered below.</p></div>
+<div class="field"><label class="label" for="ordinary">Income before capital gains/losses</label><div class="money"><input class="input" id="ordinary" min="0" step="0.01" type="number" value="85000"/></div><p class="help">Approximate 2026 adjusted income excluding the capital gains entered below.</p></div>
 
-<div class="field"><label class="label" for="gainsSimple">Other net capital gains expected in 2026</label><div class="money"><input class="input" id="gainsSimple" step="1000" type="number" value="0"/></div><p class="help">Combined net gains or losses for the year. To separate short- and long-term amounts, expand the options below.</p></div>
+<div class="cols"><div class="field"><label class="label" for="st2026">2026 short-term net gains (losses)</label><div class="money"><input class="input" id="st2026" step="0.01" type="number" value="0"/></div></div><div class="field"><label class="label" for="lt2026">2026 long-term net gains (losses)</label><div class="money"><input class="input" id="lt2026" step="0.01" type="number" value="0"/></div></div></div>
+<p class="help">Enter other investment gains or losses separately: short-term means held 1 year or less; long-term means held more than 1 year. Use negative numbers for losses.</p>
 
-<details class="advanced-drawer" id="taxAdvanced"><summary><span class="drawer-label">Fine-tune capital gains &amp; deductions</span><small class="drawer-sub">Breakdown, carryforwards, itemized expenses</small></summary><div class="drawer-content"><div class="field" id="itemizedExtra"><label class="label" for="otherItemized">Other itemized deductions (before new gift)</label><div class="money"><input class="input" id="otherItemized" min="0" step="500" type="number" value="23000"/></div><p class="help">Mortgage interest, deductible state/local taxes, etc., after applicable limits; exclude charitable gifts.</p></div><div class="advanced-fields">
+<details class="advanced-drawer" id="taxAdvanced"><summary><span class="drawer-label">Existing losses &amp; deductions</span><small class="drawer-sub">Carryforwards and itemized expenses</small></summary><div class="drawer-content"><div class="field" id="itemizedExtra"><label class="label" for="otherItemized">Other itemized deductions (before new gift)</label><div class="money"><input class="input" id="otherItemized" min="0" step="0.01" type="number" value="23000"/></div><p class="help">Mortgage interest, deductible state/local taxes, etc., after applicable limits; exclude charitable gifts.</p></div><div class="advanced-fields">
 <div class="section-sub">Capital gains &amp; existing loss carryforwards</div>
-<div class="cols"><div class="field"><label class="label" for="st2026">2026 short-term net gains (losses)</label><div class="money"><input class="input" id="st2026" step="500" type="number" value="0"/></div></div><div class="field"><label class="label" for="lt2026">2026 long-term net gains (losses)</label><div class="money"><input class="input" id="lt2026" step="500" type="number" value="0"/></div></div></div>
-<div class="cols"><div class="field"><label class="label" for="carryST">Existing short-term loss carry</label><div class="money"><input class="input" id="carryST" min="0" step="500" type="number" value="0"/></div></div><div class="field"><label class="label" for="carryLT">Existing long-term loss carry</label><div class="money"><input class="input" id="carryLT" min="0" step="500" type="number" value="0"/></div></div></div>
+
+<div class="cols"><div class="field"><label class="label" for="carryST">Existing short-term loss carry</label><div class="money"><input class="input" id="carryST" min="0" step="0.01" type="number" value="0"/></div></div><div class="field"><label class="label" for="carryLT">Existing long-term loss carry</label><div class="money"><input class="input" id="carryLT" min="0" step="0.01" type="number" value="0"/></div></div></div>
 <p class="help">Include all investment capital gains/losses elsewhere in the tax year, not just the contemplated sale.</p>
 </div></div></details></section>
 <section class="section">
 <h2 class="section-header"><span class="step">02</span> An investment you might sell</h2>
-<div class="cols"><div class="field"><label class="label" for="basis">Adjusted cost basis</label><div class="money"><input class="input" id="basis" min="0" step="500" type="number" value="21000"/></div></div><div class="field"><label class="label" for="price">Expected sale price</label><div class="money"><input class="input" id="price" min="0" step="1" type="number" value="1000"/></div></div></div>
+<div class="cols"><div class="field"><label class="label" for="basis">Adjusted cost basis</label><div class="money"><input class="input" id="basis" min="0" step="0.01" type="number" value="21000"/></div></div><div class="field"><label class="label" for="price">Expected sale price</label><div class="money"><input class="input" id="price" min="0" step="0.01" type="number" value="1000"/></div></div></div>
 
-<details class="advanced-drawer" id="assetAdvanced"><summary><span class="drawer-label">Edit selling fees &amp; holding period</span><small class="drawer-sub"><span id="feeSetting">$20 fees / held more than 1 year</span></small></summary><div class="drawer-content"><div class="advanced-fields"><div class="cols"><div class="field"><label class="label" for="fees">Selling fees</label><div class="money"><input class="input" id="fees" min="0" step="1" type="number" value="20"/></div></div><div class="field"><label class="label" for="term">Holding period</label><select class="input" id="term"><option selected="" value="lt">More than 1 year</option><option value="st">1 year or less</option></select></div></div></div></div></details><div class="mini-fact"><span>Potential realized capital loss</span><strong id="saleLoss">—</strong></div>
+<details class="advanced-drawer" id="assetAdvanced"><summary><span class="drawer-label">Edit selling fees &amp; holding period</span><small class="drawer-sub"><span id="feeSetting">$20 fees / held more than 1 year</span></small></summary><div class="drawer-content"><div class="advanced-fields"><div class="cols"><div class="field"><label class="label" for="fees">Selling fees</label><div class="money"><input class="input" id="fees" min="0" step="0.01" type="number" value="20"/></div></div><div class="field"><label class="label" for="term">Holding period</label><select class="input" id="term"><option selected="" value="lt">More than 1 year</option><option value="st">1 year or less</option></select></div></div></div></div></details><div class="mini-fact"><span>Potential realized capital loss</span><strong id="saleLoss">—</strong></div>
 <div class="mini-fact"><span>Cash left after sale expenses</span><strong id="saleNet">—</strong></div>
 <p class="help">Assumes a genuine recognized sale of an investment capital asset. Some sales and assets have special restrictions.</p>
 </section>
 <section class="section">
 <h2 class="section-header"><span class="step">03</span> How much would you give?</h2>
-<div class="field"><label class="label" for="donate">Cash donation from the sale</label><div class="money"><input class="input" id="donate" min="0" step="1" type="number" value="980"/></div>
+<div class="field"><label class="label" for="donate">Cash donation from the sale</label><div class="money"><input class="input" id="donate" min="0" step="0.01" type="number" value="980"/></div>
 <div class="gift-shortcuts"><button aria-pressed="false" class="mini" id="noGift" type="button">None</button><button aria-pressed="false" class="mini" id="halfProceeds" type="button">50% of proceeds</button><button aria-pressed="true" class="mini selected" id="allProceeds" type="button">100% of proceeds</button></div>
 <div class="gift-note"><strong id="giftPct">—</strong> · Adjust freely to compare outcomes.</div>
 </div>
 
-<details class="advanced-drawer" id="giftAdvanced"><summary><span class="drawer-label">Include other 2026 charitable gifts</span><small class="drawer-sub">Optional cash donations outside this sale</small></summary><div class="drawer-content"><div class="field"><label class="label" for="otherCharity">Other qualifying 2026 cash donations</label><div class="money"><input class="input" id="otherCharity" min="0" step="500" type="number" value="0"/></div><p class="help">Include gifts to other qualifying charities; deduction floors and ceilings consider total giving.</p></div></div></details></section>
+<details class="advanced-drawer" id="giftAdvanced"><summary><span class="drawer-label">Include other 2026 charitable gifts</span><small class="drawer-sub">Optional cash donations outside this sale</small></summary><div class="drawer-content"><div class="field"><label class="label" for="otherCharity">Other qualifying 2026 cash donations</label><div class="money"><input class="input" id="otherCharity" min="0" step="0.01" type="number" value="0"/></div><p class="help">Include gifts to other qualifying charities; deduction floors and ceilings consider total giving.</p></div></div></details></section>
 
 <div class="form-actions"><button class="reset" id="reset" type="button">Reset example</button><span class="privacy">No data is stored or transmitted</span></div>
 </aside>
-<main class="results">
-<div class="notice" hidden="" id="warning" role="alert"></div>
-<section aria-live="polite" class="panel focus-panel">
+<main class="results" aria-label="Estimated results"><noscript><p class="notice">Enable JavaScript to use this calculator. You can still <a href="/donate/">visit the UDI donation page</a>.</p></noscript>
+<div class="notice" hidden="" id="warning" role="status" aria-live="polite"></div>
+<section aria-live="polite" class="panel focus-panel" data-estimate>
 <p class="eyebrow-dark">Extra tax savings from the gift</p>
 <h2>Giving the proceeds may lower your 2026 federal tax bill further.</h2>
 <div class="focus-number" id="giftBenefit">—</div>
 <p class="focus-text" id="giftInterpret">—</p>
 <div class="coststrip"><span class="l">Estimated after-tax cost of the gift</span><strong id="giftCost">—</strong><small id="costSub"></small></div>
 </section>
-<section class="panel comparison">
+<section class="panel comparison" data-estimate>
 <div class="comphead"><h2>Compare the choices</h2><span class="muted">2026 estimated federal tax reduction</span></div>
 <div class="baseline">Reference: keep the investment / do not make the new donation → <strong>$0 reduction</strong></div>
 <div class="scenario-line"><div class="linehead"><strong>Sell at a loss, keep cash</strong><span class="amount" id="lossOnly">—</span></div><div class="track"><div class="fill harvest" id="barHarvest"></div></div><div class="muted" id="lossExplanation"></div></div>
@@ -258,11 +270,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <div class="increment"><span><strong>Increase in tax savings from giving</strong><br/><span class="muted">Difference between the two sale scenarios</span></span><strong id="giftOnly">—</strong></div>
 <p class="low-note">The gift creates a cash outflow: additional tax savings usually cover only part of it. These figures compare tax liability, not total wealth or investment performance.</p>
 </section>
-<section class="stats">
+<section class="stats" data-estimate>
 <div class="panel stat"><small>Harvested loss</small><strong id="saleLossMirror">—</strong></div>
 <div class="panel stat"><small>2026 combined tax relief</small><strong id="saved26">—</strong></div>
 <div class="panel stat"><small>Deduction method</small><strong id="summaryDeduction">—</strong></div>
-</section><section class="panel forecast-outer"><h2>Multi-year outlook</h2><p class="help">Losses not used in 2026 may reduce taxes in future years. The overview is calculated even when detailed options are closed.</p><div class="outlook-mini"><div>Potential cumulative federal tax savings</div><strong id="forecastSummary">—</strong></div><details class="advanced-drawer" id="forecastAdvanced"><summary><span class="drawer-label">Explore &amp; edit multi-year forecast</span><small class="drawer-sub">Gain assumptions, tax rates, CSV export</small></summary><div class="drawer-content"><section class="forecast-subsection horizon">
+</section><section class="panel forecast-outer" data-estimate><h2>Multi-year outlook</h2><p class="help">Losses not used in 2026 may reduce taxes in future years. The overview is calculated even when detailed options are closed.</p><div class="outlook-mini"><div>Potential cumulative federal tax savings</div><strong id="forecastSummary">—</strong></div><details class="advanced-drawer" id="forecastAdvanced"><summary><span class="drawer-label">Explore &amp; edit multi-year forecast</span><small class="drawer-sub">Gain assumptions, tax rates, CSV export</small></summary><div class="drawer-content"><section class="forecast-subsection horizon">
 <div class="horizon-head"><h2>Multi-year forecast <span class="muted" id="horizonYears"></span></h2><span class="muted">Estimated federal tax reductions vs holding</span></div>
 <div class="horizon-kpis"><div><small>Harvest benefit</small><strong id="horizonLoss">—</strong></div><div><small>Giving benefit</small><strong id="horizonGift">—</strong></div><div><small>Total tax reduction</small><strong id="horizonSaved">—</strong></div></div>
 <div class="mini-fact"><span>Capital loss carryforward still unused at horizon</span><strong id="horizonCarry">—</strong></div>
@@ -279,214 +291,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <div class="forecast-controls"><label for="horizon">Show <select class="input" id="horizon"><option value="5">5 years</option><option selected="" value="10">10 years</option><option value="15">15 years</option></select></label><button class="export" id="exportCsv" type="button">Export CSV</button></div>
 <div class="yeargrid" id="futureRows"><div class="yearhead">Year</div><div class="yearhead">Short-term ($)</div><div class="yearhead">Long-term ($)</div></div>
 <h2 style="margin-top:22px">Year-by-year breakdown</h2>
-<div class="forecast-scroll"><table class="forecast-table"><thead><tr><th>Year</th><th>Gains offset</th><th>Ordinary deduction</th><th>ST carry</th><th>LT carry</th><th>Charity carry</th><th>Loss tax savings</th><th>Gift tax savings</th><th>Total tax savings</th></tr></thead><tbody id="forecastBody"></tbody></table></div>
+<div class="forecast-scroll" role="region" aria-label="Year-by-year forecast; scroll horizontally for more columns" tabindex="0"><table class="forecast-table"><thead><tr><th>Year</th><th>Gains offset</th><th>Loss used against income</th><th>ST carry</th><th>LT carry</th><th>Charity carry (est.)</th><th>Loss tax savings</th><th>Gift tax savings</th><th>Total tax savings</th></tr></thead><tbody id="forecastBody"></tbody></table></div>
 </section></div></details></section>
 
 
-<section class="panel donor"><h3>Considering a gift to an Urbit public charity?</h3><p>This tool is for exploring a donation strategy, not making a donation. Confirm the recipient’s qualifying tax status and obtain appropriate receipts before claiming any deduction.</p><a class="donate-link" hidden="" href="#" id="donationLink" rel="noopener noreferrer" target="_blank">Continue to verified donation checkout</a></section>
+<section class="panel donor"><h3>Support the Urbit Development Institute</h3><p>Explore your estimate, then visit UDI’s donation page for payment options. Your calculator inputs are not sent to the donation page. Keep appropriate receipts and confirm the deduction available to you.</p><a class="donate-link" href="/donate/" id="donationLink">Continue to UDI donation page</a></section>
 <section class="panel info"><h2>How this estimate works</h2>
 <details><summary>Why is the donation's benefit calculated separately?</summary><p>Harvesting a qualifying capital loss may reduce tax on capital gains and, within limits, ordinary income. A qualifying cash gift may also generate a separate deduction. We compare <strong>sell only</strong> with <strong>sell + gift</strong> to isolate the additional deduction-related tax benefit. This does not mean donating increases the amount of cash the donor retains.</p></details>
 <details><summary>Standard deduction vs. itemizing in 2026</summary><p>The selected choice controls 2026. Future forecast years automatically choose the lower modeled tax outcome. Non-itemizers may deduct up to $1,000 in qualifying cash contributions ($2,000 married filing jointly) in addition to the standard deduction, subject to IRS conditions. Itemizers face a 0.5%-of-AGI floor, general cash gift ceiling of 60% of AGI, and potential high-income itemized deduction limitations. A taxpayer can have a larger theoretical itemized deduction but still be better off using the standard deduction.</p></details>
-<details><summary>What are the multi-year rules?</summary><p>Net capital losses can offset capital gains and up to $3,000 of ordinary income annually ($1,500 married filing separately). Remaining short- and long-term losses carry into future years. Excess cash gifts exceeding the assumed annual ceiling are modeled with a simplified five-year carryforward. Some carryover and coordination details are omitted, including special treatment for amounts below the 2026 charitable floor.</p></details>
-<details><summary>Limitations &amp; sources</summary><p>Educational approximation of U.S. federal individual taxes only. Excludes state tax, alternative minimum tax, credits, qualified dividends, special capital gain categories, detailed NIIT rules, changing investment prices and future sale of held assets, investment wash-sale/related-party restrictions, and a full tax return computation. The 2027+ model indexes 2026 brackets using assumed inflation rather than future law. Assumes a sale at a recognized capital loss and a cash contribution to an eligible public charity; restrictions apply to some organizations and donations. We do not model direct donation of appreciated or depreciated property.</p><p>Official sources: <a href="https://www.irs.gov/publications/p505" rel="noopener" target="_blank">IRS Publication 505 (2026)</a> · <a href="https://www.irs.gov/publications/p550" rel="noopener" target="_blank">IRS Publication 550</a> · <a href="https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize" rel="noopener" target="_blank">IRS non-itemizer guidance</a>.</p></details>
+<details><summary>What are the multi-year rules?</summary><p>Net capital losses can offset capital gains and up to $3,000 of ordinary income annually ($1,500 married filing separately). Remaining short- and long-term losses carry into future years. Excess cash gifts exceeding the assumed annual ceiling are modeled with a simplified five-year carryforward. Standard-deduction years still use the annual carryover capacity and preserve the excess. Losses that are not absorbed because taxable income is too low remain available in later years. Some carryover and coordination details are omitted, including special treatment for amounts below the 2026 charitable floor.</p></details>
+<details><summary>Limitations &amp; sources</summary><p>Educational approximation of U.S. federal individual taxes only. Excludes state tax, alternative minimum tax, credits, age/blindness/dependent adjustments, net operating losses, qualified dividends, special capital gain categories, detailed NIIT rules, changing investment prices and future sale of held assets, investment wash-sale/related-party restrictions, and a full tax return computation. Married-filing-separately estimates assume eligibility for your chosen deduction method and require coordination with your spouse. The 2027+ model indexes 2026 brackets using assumed inflation rather than future law. Assumes a sale at a recognized capital loss and a cash contribution to an eligible public charity; restrictions apply to some organizations and donations. We do not model direct donation of appreciated or depreciated property.</p><p>Official sources: <a href="https://www.irs.gov/publications/p505" rel="noopener" target="_blank">IRS Publication 505 (2026)</a> · <a href="https://www.irs.gov/publications/p550" rel="noopener" target="_blank">IRS Publication 550</a> · <a href="https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize" rel="noopener" target="_blank">IRS non-itemizer guidance</a>.</p></details>
 </section>
 </main>
 </div>
 <footer class="foot">2026 federal rules · Educational estimates, not tax or investment advice · No personal financial data leaves this page</footer>
 </div>
-<script>
-(() => {
-  'use strict';
-  // Optional site configuration; no live donation link is supplied by default.
-  const CONFIG = { baseYear:2026, donationUrl:"" }; // Set donationUrl to your own verified checkout URL (https://...)
-  const STANDARD={single:16100,mfj:32200,mfs:16100,hoh:24150};
-  const NONITEM={single:1000,mfj:2000,mfs:1000,hoh:1000};
-  const NIIT_THRESH={single:200000,mfj:250000,mfs:125000,hoh:200000};
-  const ORD_BRACKETS={
-    single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
-    mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
-    mfs:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[Infinity,.37]],
-    hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]
-  };
-  // IRS 2026 capital gain rate band thresholds.
-  const LT_BRACKETS={single:[49450,545500],mfj:[98900,613700],mfs:[49450,306850],hoh:[66200,579600]};
-  const TOP_THRESH={single:640600,mfj:768700,mfs:384350,hoh:640600};
-  const defaults={filing:'single',deductionMode:'itemize',ordinary:85000,st2026:0,lt2026:0,carryST:0,carryLT:0,basis:21000,price:1000,fees:20,term:'lt',donate:980,otherCharity:0,otherItemized:23000,incomeGrowth:.02,inflation:.025,niit:false,horizon:10};
-  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
-  const signedMoney=n=>(n<0?'('+money(-n)+')':money(n));
-  const safeNum=v=>Number.isFinite(Number(v))?Number(v):0;
-  const el=id=>document.getElementById(id);
-  const years=Array.from({length:14},(_,i)=>2027+i);
-  let future={};
-  function seedFuture(){future={};years.forEach((year,i)=>{future[year]={st:0,lt:0};});}
-  seedFuture();
-  function inputs(){const d={};const nonnegative=new Set(["ordinary","carryST","carryLT","basis","price","fees","donate","otherCharity","otherItemized"]);for(const [k,v] of Object.entries(defaults)){if(k==='niit')d[k]=el(k).checked;else if(['filing','term','deductionMode'].includes(k))d[k]=el(k).value;else {const n=safeNum(el(k).value);d[k]=nonnegative.has(k)?Math.max(0,n):n;}}return d;}
-  function gainNet(stAmount,ltAmount,prevST,prevLT,newLoss,newTerm,ordinaryCap){
-    let st=stAmount-prevST-(newTerm==='st'?newLoss:0);
-    let lt=ltAmount-prevLT-(newTerm==='lt'?newLoss:0);
-    let gainOffset=Math.min(Math.max(0,stAmount),Math.max(0,prevST+(newTerm==='st'?newLoss:0)))+Math.min(Math.max(0,ltAmount),Math.max(0,prevLT+(newTerm==='lt'?newLoss:0)));
-    if(st<0&&lt>0){const x=Math.min(-st,lt);st+=x;lt-=x;gainOffset+=x;}
-    if(lt<0&&st>0){const x=Math.min(-lt,st);st-=x;lt+=x;gainOffset+=x;}
-    let carryST=0,carryLT=0,ordinaryLossDed=0;
-    if(st<0||lt<0){const stloss=Math.max(0,-st),ltloss=Math.max(0,-lt);ordinaryLossDed=Math.min(stloss+ltloss,ordinaryCap);const stUse=Math.min(stloss,ordinaryLossDed);carryST=stloss-stUse;carryLT=ltloss-Math.min(ltloss,ordinaryLossDed-stUse);}
-    return {stGain:Math.max(0,st),ltGain:Math.max(0,lt),ordinaryLossDed,carryST,carryLT,gainOffset};
-  }
-  function taxOrd(amount,status,index){let remaining=Math.max(0,amount),last=0,tax=0;for(const [edge,rate] of ORD_BRACKETS[status]){const upper=edge===Infinity?Infinity:edge*index,part=Math.min(remaining,upper-last);if(part>0){tax+=part*rate;remaining-=part;}last=upper;if(remaining<=0)break;}return tax;}
-  function taxLT(ordinaryTaxable,ltTaxable,status,index){const [zero,mid]=LT_BRACKETS[status].map(x=>x*index);const start=ordinaryTaxable,end=ordinaryTaxable+ltTaxable;const atZero=Math.max(0,Math.min(end,zero)-Math.max(start,0));const atMid=Math.max(0,Math.min(end,mid)-Math.max(start,zero));const atHigh=Math.max(0,end-Math.max(start,mid));return atMid*.15+atHigh*.20;}
-  function projectedTax(agi,net,status,year,standardOrItemized,niit,inflation){
-    const index=Math.pow(1+inflation,year-2026);
-    const taxable=Math.max(0,agi-standardOrItemized);
-    const ltax=Math.min(net.ltGain,taxable);
-    const otax=Math.max(0,taxable-ltax);
-    const regular=taxOrd(otax,status,index)+taxLT(otax,ltax,status,index);
-    // NIIT modeling only on taxable capital gains, excluding other investment income.
-    const niitAmount=niit?.038*Math.min(net.stGain+net.ltGain,Math.max(0,agi-NIIT_THRESH[status])):0;
-    return regular+niitAmount;
-  }
-  function calcCharity(agi,otherItemized,year,status,nonitemCash,carryList,niit,net,inflation,mode){
-    const idx=Math.pow(1+inflation,year-2026);
-    const eligibleCash=Math.max(0,nonitemCash);
-    const carry=carryList.filter(c=>year-c.year<=5&&year>=c.year&&c.amount>.001).map(c=>({...c})).sort((a,b)=>a.year-b.year);
-    const limit=.6*Math.max(0,agi),floor=.005*Math.max(0,agi);
-    const usedCurrent=Math.min(limit,eligibleCash);
-    let capacity=limit-usedCurrent,usedCarry=0;
-    const nextCarry=[];
-    // Current donations have priority over older excess contributions.
-    for(const c of carry){const used=Math.min(capacity,c.amount);capacity-=used;usedCarry+=used;if(c.amount-used>.001&&year-c.year<5)nextCarry.push({year:c.year,amount:c.amount-used});}
-    if(eligibleCash-usedCurrent>.001&&year<2026+5)nextCarry.push({year,amount:eligibleCash-usedCurrent});
-    const eligibleItemizedChar=Math.max(0,usedCurrent+usedCarry-floor);
-    const itemizedTotal=otherItemized+eligibleItemizedChar;
-    // IRS Pub 505 Worksheet 2-6, reduced by 5.4% of the smaller of itemized total or excess over the 37% threshold.
-    const topExcess=Math.max(0,agi-TOP_THRESH[status]*idx);
-    const itemizedReduction=.054*Math.min(itemizedTotal,topExcess);
-    const actualItemized=Math.max(0,itemizedTotal-itemizedReduction);
-    const standard=STANDARD[status]*idx;
-    const stdGift=Math.min(eligibleCash,NONITEM[status]);
-    const standardAndGift=standard+stdGift;
-    const taxItem=projectedTax(agi,net,status,year,actualItemized,niit,inflation);
-    const taxStandard=projectedTax(agi,net,status,year,standardAndGift,niit,inflation);
-    const itemizes=mode==='auto'?taxItem+1e-8<taxStandard:mode==='itemize';
-    // If taxpayer chooses standard deduction, this simplified model does not forecast a 2026 charitable carryover.
-    return {tax:itemizes?taxItem:taxStandard,itemizes,chosenDed:itemizes?actualItemized:standardAndGift,eligibleItemizedChar,charityCarry:itemizes?nextCarry:[],stdGift:itemizes?0:stdGift,contributionCap:limit,floor,agi,taxItem,taxStandard};
-  }
-  function runScenario(d,kind,loss){
-    const output=[];let stCarry=d.carryST,ltCarry=d.carryLT,charCarry=[];
-    for(let year=2026;year<2026+d.horizon;year++){
-      const yi=year-2026;
-      const ordin=d.ordinary*Math.pow(1+d.incomeGrowth,yi);
-      const st=yi===0?d.st2026:(future[year]?.st||0);
-      const lt=yi===0?d.lt2026:(future[year]?.lt||0);
-      const newLoss=yi===0&&kind!=='hold'?loss:0;
-      const net=gainNet(st,lt,stCarry,ltCarry,newLoss,d.term,d.filing==='mfs'?1500:3000);
-      stCarry=net.carryST;ltCarry=net.carryLT;
-      const agi=Math.max(0,ordin+net.stGain+net.ltGain-net.ordinaryLossDed);
-      const newGift=yi===0&&kind==='sellgive'?Math.max(0,d.donate):0;
-      const otherGift=yi===0?Math.max(0,d.otherCharity):0;
-      const otherItemized=Math.max(0,d.otherItemized)*Math.pow(1+d.inflation,yi);
-      const deductions=calcCharity(agi,otherItemized,year,d.filing,newGift+otherGift,charCarry,d.niit,net,d.inflation,year===2026?d.deductionMode:'auto');
-      charCarry=deductions.charityCarry;
-      output.push({year,net,agi,stCarry,ltCarry,charCarry:charCarry.reduce((s,c)=>s+c.amount,0),tax:deductions.tax,itemizes:deductions.itemizes,gift:newGift,charityDed:deductions.eligibleItemizedChar,ordinaryIncome:ordin,projectedST:st,projectedLT:lt});
-    }
-    return output;
-  }
-  function runModel(d){
-    const netProceeds=Math.max(0,d.price-d.fees),loss=Math.max(0,d.basis-(d.price-d.fees));
-    const validSale=(d.price>=d.fees&&d.basis>d.price-d.fees);
-    const usableLoss=validSale?loss:0;
-    const hold=runScenario(d,'hold',usableLoss),sell=runScenario(d,'sell',usableLoss),sellgive=runScenario(d,'sellgive',usableLoss);
-    const rows=hold.map((x,i)=>{const s=sell[i],g=sellgive[i];return {year:x.year,hold:x,sell:s,give:g,lossSavings:x.tax-s.tax,giftSavings:s.tax-g.tax,totalSavings:x.tax-g.tax,carry:g.stCarry+g.ltCarry};});
-    return {rows,hold,sell,sellgive,loss,netProceeds,validSale,loss26:rows[0].lossSavings,gift26:rows[0].giftSavings,total26:rows[0].totalSavings,horizonSaved:rows.reduce((s,r)=>s+r.totalSavings,0),horizonGift:rows.reduce((s,r)=>s+r.giftSavings,0),horizonLoss:rows.reduce((s,r)=>s+r.lossSavings,0),horizonCarry:rows.at(-1).carry,yearEnd:rows.at(-1).year};
-  }
-  function createSvg(tag,attrs,parent){const item=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs||{}))item.setAttribute(k,v);parent.appendChild(item);return item;}
-  function plotChart(model){const svg=el('chart');svg.replaceChildren();const rows=model.rows;const W=780,H=245,left=64,right=15,top=19,bottom=35,w=W-left-right,h=H-top-bottom;const all=[...rows.map(r=>r.carry),...rows.map(r=>r.hold.stCarry+r.hold.ltCarry),0],max=Math.max(1000,...all)*1.13;const x=i=>left+(rows.length===1?0:i/(rows.length-1))*w,y=v=>top+h-(v/max)*h;
-    for(let i=0;i<=4;i++){const val=max*i/4,yy=y(val);createSvg('line',{x1:left,y1:yy,x2:W-right,y2:yy,stroke:'#e5e7dd','stroke-width':1},svg);const text=createSvg('text',{x:left-11,y:yy+4,'text-anchor':'end',fill:'#7e8375','font-size':12},svg);text.textContent=val>=1000?'$'+Math.round(val/1000)+'k':'$'+Math.round(val);}
-    rows.forEach((r,i)=>{if(rows.length>10&&i%2&&i!==rows.length-1)return;const text=createSvg('text',{x:x(i),y:H-11,'text-anchor':'middle',fill:'#7e8375','font-size':12},svg);text.textContent=r.year;});
-    function path(fn){return rows.map((r,i)=>(i===0?'M':'L')+x(i).toFixed(1)+' '+y(fn(r)).toFixed(1)).join(' ');}
-    createSvg('path',{d:path(r=>r.hold.stCarry+r.hold.ltCarry),fill:'none',stroke:'#b5baa4','stroke-width':2.5,'stroke-linejoin':'round','stroke-dasharray':'6 6'},svg);
-    createSvg('path',{d:path(r=>r.carry),fill:'none',stroke:'#5e604c','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
-    rows.forEach((r,i)=>{createSvg('circle',{cx:x(i),cy:y(r.carry),r:3.5,fill:'#5e604c',stroke:'#fff','stroke-width':1.1},svg);});
-  }
-  function renderFutureRows(){const grid=el('futureRows');grid.querySelectorAll('.year-data').forEach(n=>n.remove());for(const year of years){const y=document.createElement('div');y.className='year year-data';y.textContent=year;const a=document.createElement('div');a.className='money-input year-data';const b=document.createElement('div');b.className='money-input year-data';for(const [kind,container] of [['st',a],['lt',b]]){const inp=document.createElement('input');inp.className='input';inp.type='number';inp.step='500';inp.setAttribute('aria-label',year+' '+kind+' net capital gain or loss');inp.value=future[year][kind];inp.dataset.year=year;inp.dataset.kind=kind;container.appendChild(inp);}grid.append(y,a,b);} }
-  let lastModel;
-  let donationPreset='all';
-  const syncedSimple=()=>{el('gainsSimple').value=safeNum(el('st2026').value)+safeNum(el('lt2026').value);};
-  const num=id=>Math.max(0,safeNum(el(id).value));
-  function setPreset(preset){
-    donationPreset=preset;
-    for(const [id,kind] of [['noGift','none'],['halfProceeds','half'],['allProceeds','all']]){
-      const on=preset===kind;
-      el(id).classList.toggle('selected',on);
-      el(id).setAttribute('aria-pressed',String(on));
-    }
-  }
-  function linkedDonation(){
-    if(donationPreset==='custom')return;
-    const net=Math.max(0,num('price')-num('fees'));
-    el('donate').value=donationPreset==='all'?net:donationPreset==='half'?Math.round(net*.5):0;
-  }
-  function giftSet(preset){setPreset(preset);linkedDonation();render();}
-  function bar(id,amount,scale){el(id).style.width=(Math.max(0,amount)/Math.max(1,scale)*100).toFixed(2)+'%';}
-  function render(){const d=inputs(),model=runModel(d);lastModel=model;
-    const warns=[];
-    if(d.price<d.fees)warns.push('Selling costs exceed the entered sale price. Adjust the sale assumptions.');
-    if(!model.validSale)warns.push('This sale does not produce a capital loss. This planner does not model tax on a gain-making sale.');
-    if(d.ordinary<3000)warns.push('Low-income scenarios require a more precise capital-loss carryover worksheet.');
-    if(d.donate>model.netProceeds)warns.push('The cash gift exceeds the net sale proceeds and assumes you add other funds.');
-    if(d.deductionMode==='itemize' && model.sellgive[0].tax > model.sellgive[0].taxStandard+.01)warns.push('With these estimates, taking the standard deduction could reduce tax more than itemizing. Try switching the deduction choice.');
-    const notice=el('warning');notice.textContent=warns.join(' ');notice.hidden=warns.length===0;
-    el('itemizeChoice').checked=d.deductionMode==='itemize';el('standardChoice').checked=d.deductionMode==='standard';
-    el('deductionDescription').textContent=d.deductionMode==='itemize'?'Assumes '+money(d.otherItemized)+' in other itemized deductions (edit below). The 2026 charitable floor is 0.5% of AGI.':'2026: qualifying cash gifts can add up to '+money(d.filing==='mfj'?2000:1000)+' beyond the standard deduction.';
-    el('itemizedExtra').hidden=d.deductionMode!=='itemize';
-    el('feeSetting').textContent=money(d.fees)+' fees / '+(d.term==='lt'?'held more than 1 year':'held 1 year or less');
-    el('saleLoss').textContent=money(model.validSale?model.loss:0);
-    el('saleLossMirror').textContent=money(model.validSale?model.loss:0);
-    el('saleNet').textContent=money(model.netProceeds);
-    el('giftPct').textContent=model.netProceeds>0?Math.round(d.donate/model.netProceeds*100)+'% of proceeds':'No sale proceeds';
-    el('giveAmount').textContent=money(d.donate);
-    el('saved26').textContent=signedMoney(model.total26);
-    el('lossOnly').textContent=signedMoney(model.loss26);
-    el('both').textContent=signedMoney(model.total26);
-    el('giftOnly').textContent=signedMoney(model.gift26);
-    el('giftBenefit').textContent=signedMoney(model.gift26);
-    const cost=d.donate-model.gift26;
-    el('giftCost').textContent=signedMoney(cost);
-    el('lossExplanation').textContent='Estimated 2026 federal tax relief from the sale alone';
-    el('giftInterpret').textContent=d.donate<=0?'Choose a cash donation above to see its separate tax effect.':model.gift26>.5?'Giving '+money(d.donate)+' could reduce your 2026 federal tax by another '+money(model.gift26)+'.':model.gift26<-.5?'With these inputs, the donation is not projected to reduce 2026 federal taxes.':'This gift is not projected to create additional 2026 federal tax savings under these inputs.';
-    el('costSub').textContent='Donation minus additional 2026 tax savings; not a measure of total after-tax wealth';
-    el('summaryDeduction').textContent=d.deductionMode==='itemize'?'Itemizing':'Standard deduction';
-    const maxBar=Math.max(1,model.loss26,model.total26);
-    bar('barHarvest',model.loss26,maxBar);bar('barGiving',model.total26,maxBar);
-    el('forecastSummary').textContent=signedMoney(model.horizonSaved);
-    el('horizonSaved').textContent=signedMoney(model.horizonSaved);
-    el('horizonLoss').textContent=signedMoney(model.horizonLoss);
-    el('horizonGift').textContent=signedMoney(model.horizonGift);
-    el('horizonCarry').textContent=money(model.horizonCarry);
-    el('horizonYears').textContent='2026–'+model.yearEnd;
-    el('forecastBody').innerHTML=model.rows.map(r=>`<tr><td><strong>${r.year}</strong></td><td>${money(r.give.net.gainOffset)}</td><td>${money(r.give.net.ordinaryLossDed)}</td><td>${money(r.give.stCarry)}</td><td>${money(r.give.ltCarry)}</td><td>${money(r.give.charCarry)}</td><td>${signedMoney(r.lossSavings)}</td><td>${signedMoney(r.giftSavings)}</td><td>${signedMoney(r.totalSavings)}</td></tr>`).join('');
-    plotChart(model);
-  }
-  for(const k of Object.keys(defaults)){
-    el(k).addEventListener('input',()=>{if(k==='st2026'||k==='lt2026')syncedSimple();if(k==='price'||k==='fees')linkedDonation();if(k==='donate')setPreset('custom');render();});
-    el(k).addEventListener('change',render);
-  }
-  for(const radio of document.querySelectorAll('input[name="deduction-choice"]'))radio.addEventListener('change',()=>{if(radio.checked){el('deductionMode').value=radio.value;render();}});
-  el('gainsSimple').addEventListener('input',()=>{el('st2026').value=0;el('lt2026').value=safeNum(el('gainsSimple').value);render();});
-  el('futureRows').addEventListener('input',ev=>{if(ev.target?.dataset?.year){future[ev.target.dataset.year][ev.target.dataset.kind]=safeNum(ev.target.value);render();}});
-  el('allProceeds').addEventListener('click',()=>giftSet('all'));
-  el('halfProceeds').addEventListener('click',()=>giftSet('half'));
-  el('noGift').addEventListener('click',()=>giftSet('none'));
-  el('reset').addEventListener('click',()=>{for(const [k,v] of Object.entries(defaults)){if(k==='niit')el(k).checked=v;else el(k).value=v;}seedFuture();renderFutureRows();syncedSimple();setPreset('all');linkedDonation();document.querySelectorAll('.advanced-drawer').forEach(d=>d.open=false);render();});
-  el('exportCsv').addEventListener('click',()=>{
-    if(!lastModel)return;
-    const fields=['Year','Baseline AGI','Harvest + donate AGI','Harvest gain offsets','Ordinary capital loss deduction','Short-term loss carry','Long-term loss carry','Charitable deduction carry','Loss tax savings vs baseline','Gift tax savings after selling','Combined tax savings vs baseline'];
-    const data=[fields,...lastModel.rows.map(r=>[r.year,r.hold.agi,r.give.agi,r.give.net.gainOffset,r.give.net.ordinaryLossDed,r.give.stCarry,r.give.ltCarry,r.give.charCarry,r.lossSavings,r.giftSavings,r.totalSavings])];
-    const csv=data.map(row=>row.map(v=>'"'+String(typeof v==='number'?Math.round(v*100)/100:v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-    const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tax-loss-giving-forecast.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  });
-  const donateLink=el('donationLink');if(/^https:\/\//i.test(CONFIG.donationUrl)){donateLink.href=CONFIG.donationUrl;donateLink.hidden=false;}
-  syncedSimple();renderFutureRows();setPreset('all');linkedDonation();render();
-  if(window.parent!==window && 'ResizeObserver' in window){const notifyHeight=()=>window.parent.postMessage({type:'tax-giving-widget-height',height:document.documentElement.scrollHeight},'*');new ResizeObserver(notifyHeight).observe(document.body);window.addEventListener('load',notifyHeight);notifyHeight();}
-  window.__donorWidgetTest={gainNet,runScenario,runModel,taxOrd,taxLT,inputs,render,setPreset,linkedDonation};
-})();
-</script></body></html>
+<script type="module" src="./planner.mjs"></script>
+</body></html>
