@@ -63,7 +63,7 @@ test('the UI starts with the documented example and a real donation link', () =>
   assert.equal(p.get('saved26').textContent, '$785');
   assert.equal(p.get('giftBenefit').textContent, '$125');
   assert.equal(p.get('warning').hidden, true);
-  assert.match(html, /href="\/donate\/" id="donationLink"/);
+  assert.match(html, /href="\/donate\/#stripe" id="donationLink"/);
   assert.ok(!html.includes('gainsSimple'));
 });
 

@@ -19,11 +19,13 @@ const STATIC_COPIES = new Map([
 const EXPECTED_DIST_FILES = [
   "assets/fonts/OFL.txt",
   "assets/fonts/SpaceMono-Regular.ttf",
+  "contribute/index.html",
   "data/latest.json",
   "donate/index.html",
   "favicon.svg",
   "index.html",
   "methodology/index.html",
+  "reports/index.html",
   "robots.txt",
   "sitemap.xml",
   "styles.css",
@@ -36,14 +38,17 @@ const EXPECTED_DIST_FILES = [
 const PAGE_MARKERS = new Map([
   ["dist/tax-planner/index.html", [
     'id="st2026"', 'id="lt2026"', 'id="donationLink"',
-    'href="/donate/"', 'type="module" src="./planner.mjs"',
+    'href="/donate/#stripe"', 'type="module" src="./planner.mjs"',
   ]],
   ["dist/index.html", [
     "Urbit Development Institute",
+    'id="about"',
     'id="mission"',
-    'id="network"',
+    'id="initiatives"',
+    'id="roadmap"',
     'id="reports"',
-    'id="contribute"',
+    'id="support"',
+    'id="community-stats"',
   ]],
   ["dist/methodology/index.html", [
     "How the numbers are counted.",
@@ -55,7 +60,18 @@ const PAGE_MARKERS = new Map([
     "mailto:kenny@urbit.org",
     "Support Urbit financially.",
     "<stripe-buy-button",
+    'id="stripe"',
     'href="/tax-planner/"',
+  ]],
+  ["dist/reports/index.html", [
+    "Azimuth security audit",
+    'href="https://ustj.urbit.org"',
+  ]],
+  ["dist/contribute/index.html", [
+    'id="how-to"',
+    'id="ai-inference"',
+    'id="community-projects"',
+    "mailto:kenny@urbit.org",
   ]],
 ]);
 

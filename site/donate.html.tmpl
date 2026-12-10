@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Support the Urbit Development Institute with a financial or non-cash donation.">
+  <meta name="description" content="Support UDI through Stripe, tax-loss harvesting and giving, crypto donations, or special gifts.">
+  <meta name="theme-color" content="#ededed">
   <title>Donate — Urbit Development Institute</title>
   <link rel="canonical" href="https://udi.urbit.org/donate/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -11,52 +12,48 @@
   <script async src="https://js.stripe.com/v3/buy-button.js"></script>
 </head>
 <body class="method-page donate-page">
-  <a class="skip-link" href="#donate-content">Skip to donation options</a>
-
+  <a class="skip-link" href="#donate-content">Skip to donate</a>
   <header class="method-header">
     <a class="method-header__brand" href="/">Urbit Development Institute</a>
-    <a class="method-header__back" href="/"><span aria-hidden="true">←</span> Back to overview</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/reports/">Reports</a><a href="/contribute/">Contribute</a>
+      <a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
-
   <main class="method-main" id="donate-content">
     <div class="method-hero">
-      <p class="method-kicker">Donate</p>
+      <p class="method-kicker">Support / Donate</p>
       <h1>Donate to Urbit.</h1>
-      <p class="method-lede">Your donation supports the Urbit Development Institute and helps Urbit advance in a consistent and sustainable way. Thank you!</p>
+      <p class="method-lede">Support the security, reliability, and long-term development of the Urbit stack.</p>
+      <nav class="page-jumps" aria-label="Donation options"><a href="#stripe">Stripe</a><a href="#tax-planning">Tax-loss harvesting</a><a href="#crypto">Crypto</a><a href="#special-gifts">Special gifts</a></nav>
     </div>
-
-    <section class="method-section" aria-labelledby="financial-title">
-      <div class="method-section__label"><span>01</span><span>Financial</span></div>
+    <section class="method-section" id="stripe" aria-labelledby="financial-title">
+      <div class="method-section__label"><span>01</span><span>Stripe</span></div>
       <div class="donate-cta">
         <h2 id="financial-title">Support Urbit financially.</h2>
-        <!-- Stripe Dashboard → Payment Links → (donation link) → Buy button → copy both values. -->
+        <p>Choose an amount in the Stripe form below to continue to payment.</p>
         <stripe-buy-button
           buy-button-id="buy_btn_1Ui5CCE5gv2UmLtJXDKONGw8"
           publishable-key="pk_live_51UaJHzE5gv2UmLtJrg04mASLTdNnY9ae1NBqzm5GcvGJ6zydiVoZLaPiAZHBSh5SxLuWc7QbjPkUIaiYMVUo4vL100nfb6kuPe"
           >
         </stripe-buy-button>
         <noscript><p>Card donations require JavaScript. You can also email <a href="mailto:donations@urbit.org">donations@urbit.org</a>.</p></noscript>
-        <p class="method-lede">Your donation is made to Urbit Development Institute (EIN: 41-5360643), a tax-exempt US 501(c)(3) Public Charity and may be tax-deductible, subject to applicable limits and your individual circumstances.</p>
-        <p class="method-lede"><a href="/tax-planner/">Explore the tax-loss harvesting and giving planner <span aria-hidden="true">→</span></a></p>
+        <p>Your donation is made to Urbit Development Institute (EIN: 41-5360643), a tax-exempt US 501(c)(3) Public Charity and may be tax-deductible, subject to applicable limits and your individual circumstances.</p>
       </div>
     </section>
-
-    <section class="method-section" aria-labelledby="non-cash-title">
-      <div class="method-section__label"><span>02</span><span>Non-cash</span></div>
-      <div class="donate-cta">
-        <h2 id="non-cash-title">Contributing non-cash donations?</h2>
-        <p class="method-lede">We are flexible and open to ideas you may have for non-cash donations.
-        <br><br>
-        Please reach out so we can explore how we could receive and deploy your proposed donations in the most effective way possible.</p>
-        <a class="donate" href="mailto:kenny@urbit.org?subject=Non-cash%20donation%20to%20the%20Urbit%20Development%20Institute">Contact us <span aria-hidden="true">↗</span></a>
-      </div>
+    <section class="method-section" id="tax-planning" aria-labelledby="tax-title">
+      <div class="method-section__label"><span>02</span><span>Tax-loss harvesting</span></div>
+      <div class="donate-cta"><h2 id="tax-title">Explore the effect of giving.</h2><p>Use the tax-loss harvesting and giving calculator to explore estimated 2026 federal tax effects of selling an investment at a loss and donating cash. The calculator is educational and does not replace individual tax advice.</p><a class="donate" href="/tax-planner/">Open the calculator <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="method-section" id="crypto" aria-labelledby="crypto-title">
+      <div class="method-section__label"><span>03</span><span>Crypto</span></div>
+      <div class="donate-cta"><h2 id="crypto-title">Arrange a crypto donation.</h2><p>Contact UDI to confirm supported assets, networks, and receiving instructions for your gift.</p><a class="donate" href="mailto:kenny@urbit.org?subject=Crypto%20donation%20to%20UDI">Discuss a crypto donation <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="method-section" id="special-gifts" aria-labelledby="special-title">
+      <div class="method-section__label"><span>04</span><span>Special gifts</span></div>
+      <div class="donate-cta"><h2 id="special-title">Contributing non-cash donations?</h2><p>For non-cash assets or other forms of support, get in touch so we can discuss how UDI could receive and put your gift to work.</p><a class="donate" href="mailto:kenny@urbit.org?subject=Special%20gift%20to%20the%20Urbit%20Development%20Institute">Discuss a special gift <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
-
-  <footer class="method-footer">
-    <p>Urbit Development Institute</p>
-    <p><a href="https://urbit.org" target="_blank" rel="noopener noreferrer">urbit.org<span aria-hidden="true">↗</span></a></p>
-    <p>{{.FooterStatus}}</p>
-  </footer>
+  <footer class="method-footer"><p>Urbit Development Institute</p><p><a href="/">Back to overview <span aria-hidden="true">↗</span></a></p><p>{{.FooterStatus}}</p></footer>
 </body>
 </html>
