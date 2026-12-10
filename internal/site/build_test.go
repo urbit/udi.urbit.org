@@ -109,9 +109,24 @@ func TestProductionTemplatesRenderMetricReferences(t *testing.T) {
 		"Support Urbit financially.",
 		`<script async src="https://js.stripe.com/v3/buy-button.js"></script>`,
 		"<stripe-buy-button",
+		`href="/tax-planner/"`,
+		"subject to applicable limits",
 	} {
 		if !strings.Contains(string(donate), want) {
 			t.Errorf("donate/index.html missing %q", want)
+		}
+	}
+	for _, name := range []string{"index.html", "model.mjs", "planner.mjs"} {
+		source, err := os.ReadFile(filepath.Join(root, "site", "tax-planner", name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		built, err := os.ReadFile(filepath.Join(output, "tax-planner", name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if string(source) != string(built) {
+			t.Errorf("calculator asset %s differs from source", name)
 		}
 	}
 }

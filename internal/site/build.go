@@ -16,7 +16,7 @@ import (
 )
 
 // Bump when site content changes; keep builds reproducible and metric dates separate.
-const siteUpdatedDate = "02 Dec 2026"
+const siteUpdatedDate = "10 Dec 2026"
 
 // CoreRepository is a stable template-facing core repository row.
 type CoreRepository struct {

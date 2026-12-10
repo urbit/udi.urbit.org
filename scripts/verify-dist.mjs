@@ -10,6 +10,9 @@ const STATIC_COPIES = new Map([
   ["site/assets/fonts/SpaceMono-Regular.ttf", "dist/assets/fonts/SpaceMono-Regular.ttf"],
   ["site/assets/fonts/OFL.txt", "dist/assets/fonts/OFL.txt"],
   ["data/latest.json", "dist/data/latest.json"],
+  ["site/tax-planner/index.html", "dist/tax-planner/index.html"],
+  ["site/tax-planner/model.mjs", "dist/tax-planner/model.mjs"],
+  ["site/tax-planner/planner.mjs", "dist/tax-planner/planner.mjs"],
 ]);
 
 const EXPECTED_DIST_FILES = [
@@ -23,9 +26,16 @@ const EXPECTED_DIST_FILES = [
   "robots.txt",
   "sitemap.xml",
   "styles.css",
+  "tax-planner/index.html",
+  "tax-planner/model.mjs",
+  "tax-planner/planner.mjs",
 ];
 
 const PAGE_MARKERS = new Map([
+  ["dist/tax-planner/index.html", [
+    'id="st2026"', 'id="lt2026"', 'id="donationLink"',
+    'href="/donate/"', 'type="module" src="./planner.mjs"',
+  ]],
   ["dist/index.html", [
     "Urbit Development Institute",
     'id="mission"',
@@ -43,6 +53,7 @@ const PAGE_MARKERS = new Map([
     "mailto:kenny@urbit.org",
     "Support Urbit financially.",
     "<stripe-buy-button",
+    'href="/tax-planner/"',
   ]],
 ]);
 

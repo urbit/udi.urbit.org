@@ -7,6 +7,9 @@ import test from "node:test";
 import { verifyDist } from "./verify-dist.mjs";
 
 const STATIC_FILES = new Map([
+  ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/">Donate</a><script type="module" src="./planner.mjs"></script>'],
+  ["tax-planner/model.mjs", 'export const defaults = {};'],
+  ["tax-planner/planner.mjs", 'import { defaults } from "./model.mjs";'],
   ["styles.css", "body { color: #3f3f3f; }\n"],
   ["favicon.svg", "<svg></svg>\n"],
   ["robots.txt", "User-agent: *\nAllow: /\n"],
@@ -48,7 +51,7 @@ async function fixture(t) {
 `);
   await write(root, "dist/donate/index.html", `<!doctype html>
 <h2>Contributing non-cash donations?</h2><a href="mailto:kenny@urbit.org">Contact us</a>
-<h2>Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button>
+<h2>Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button><a href="/tax-planner/">Planner</a>
 `);
   return root;
 }
@@ -57,7 +60,7 @@ test("verifyDist accepts a complete synchronized artifact", async (t) => {
   const root = await fixture(t);
   const result = await verifyDist(root);
   assert.deepEqual(result, {
-    files: 10,
+    files: 13,
     generatedAt: "2026-08-13T17:43:22Z",
     status: "complete",
   });
@@ -92,4 +95,17 @@ test("verifyDist rejects incomplete snapshots", async (t) => {
   await write(root, "data/latest.json", snapshot);
   await write(root, "dist/data/latest.json", snapshot);
   await assert.rejects(verifyDist(root), /not a complete publishable snapshot/);
+});
+
+// Deployment must reject both missing calculator assets and stale calculation code.
+test("verifyDist requires calculator assets", async (t) => {
+  const root = await fixture(t);
+  await rm(path.join(root, "dist/tax-planner/model.mjs"));
+  await assert.rejects(verifyDist(root), /artifact manifest mismatch/);
+});
+
+test("verifyDist rejects stale calculator code", async (t) => {
+  const root = await fixture(t);
+  await write(root, "dist/tax-planner/model.mjs", "old calculation code");
+  await assert.rejects(verifyDist(root), /model.mjs does not match/);
 });
