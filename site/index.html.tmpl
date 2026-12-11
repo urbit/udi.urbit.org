@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Urbit Development Institute advances the security, reliability, and long-term development of Urbit. Explore our work, roadmap, reports, and ways to contribute.">
+  <meta name="description" content="The Urbit Development Institute advances the security, reliability, and long-term development of Urbit. Explore our initiatives, reports, and ways to contribute.">
   <meta name="theme-color" content="#ededed">
   <link rel="canonical" href="https://udi.urbit.org/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <a class="skip-link" href="#about">Skip to content</a>
   <header class="hero" aria-labelledby="site-title">
     <div class="hero__top">
-      <span class="hero__index" aria-hidden="true">01 — 08</span>
+      <span class="hero__index" aria-hidden="true">01 — 07</span>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="/reports/">Reports</a>
@@ -30,7 +30,6 @@
       <nav aria-label="Page sections">
         <a href="#mission">mission</a><span aria-hidden="true">/</span>
         <a href="#initiatives">initiatives</a><span aria-hidden="true">/</span>
-        <a href="#roadmap">roadmap</a><span aria-hidden="true">/</span>
         <a href="#support">support</a><span aria-hidden="true">/</span>
         <a href="#community-stats">community stats</a>
       </nav>
@@ -42,7 +41,7 @@
       <div class="section__label"><span>01</span><h2 id="about-title">About</h2></div>
       <div class="section-body">
         <p class="section-lead">A durable foundation for a computing system people can own.</p>
-        <div class="reading-copy"><p>The Urbit Development Institute (UDI) supports research and development for Urbit: an open source computing system people can own, operate, and build on.</p><p>Our work focuses on the foundations that let Urbit endure, from its runtime and operating system to its identity infrastructure and software releases.</p></div>
+        <div class="reading-copy"><p>The Urbit Development Institute (UDI) supports research and development for Urbit: an open source computing system people can own, operate, and build on.</p><p>Our work focuses on the foundations that let Urbit endure, from its runtime and operating system to software releases and backwards compatibility.</p></div>
       </div>
     </section>
 
@@ -55,25 +54,13 @@
     </section>
 
     <section class="section content-section" id="initiatives" aria-labelledby="initiatives-title">
-      <div class="section__label"><span>03</span><h2 id="initiatives-title">Current initiatives</h2></div>
+      <div class="section__label"><span>03</span><h2 id="initiatives-title">Initiatives</h2></div>
+      <span id="roadmap" class="anchor-alias" aria-hidden="true"></span>
       <div class="section-body">
-        <div class="work-list">
-          <article><h3>Vere, Arvo, and Azimuth hardening.</h3><p>Strengthen Urbit’s runtime, operating system, and identity infrastructure through security work, reliability improvements, and technical review.</p></article>
-          <article><h3>Sponsorship activation and Infura.</h3><p>Advance sponsorship activation and Infura integration, improving the infrastructure that supports participation in the Urbit network.</p></article>
-          <article><h3>Backwards compatibility.</h3><p>Keep existing ships, applications, and data working as the system evolves. Treat continuity across upgrades as a core engineering requirement.</p></article>
-          <article><h3>A recognized deployment authority.</h3><p>Establish UDI as a recognized authority for Urbit software deployment, with clear release practices and accountability.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section content-section" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="section__label"><span>04</span><h2 id="roadmap-title">Roadmap</h2></div>
-      <div class="section-body">
-        <article class="roadmap-proposal">
+        <article class="initiative-proposal">
           <p class="content-kicker">National Science Foundation proposal</p>
-          <h3 class="section-lead">Hardening Urbit’s security.</h3>
-          <p class="proposal-status"><strong>Full proposal submitted.</strong> Funding has not been awarded.</p>
-          <div class="reading-copy"><p>UDI has submitted a full proposal to the National Science Foundation for work on Vere and Arvo vulnerabilities and the failure modes that can leave an Urbit ship unable to recover. The proposed work addresses five areas:</p></div>
+          <h3 class="section-lead">Urbit OS hardening.</h3>
+          <div class="reading-copy"><p>UDI has submitted a full proposal to the National Science Foundation to strengthen Urbit’s runtime, Vere, and operating system, Arvo, and address failure modes that can leave a ship unable to recover. Funding has not been awarded.</p><p>The proposed work addresses five areas:</p></div>
           <div class="risk-list">
             <details><summary>Memory safety in the C runtime</summary><p>Address memory-corruption risks in the runtime’s manually managed memory arena, its use of host operating-system signals for control flow, and its hand-written network parsers.</p></details>
             <details><summary>Agreement between jets and the specification</summary><p>Check that optimized native functions, called jets, agree with the formal specification they accelerate. Semantic differences must not silently produce divergent state or forks between peers.</p></details>
@@ -82,7 +69,13 @@
             <details><summary>Crash consistency and recovery</summary><p>Improve the atomicity of event-log and state-snapshot writes so transient failures, such as exhausted memory or a full disk, do not escalate into permanent state corruption and a bricked ship.</p></details>
           </div>
         </article>
-        <p class="content-kicker roadmap-next">Further research directions</p>
+        <p class="content-kicker initiative-group">Infrastructure and continuity</p>
+        <div class="work-list">
+          <article><h3>Sponsorship activation and Infura.</h3><p>Advance sponsorship activation and Infura integration, improving the infrastructure that supports participation in the Urbit network.</p></article>
+          <article><h3>Backwards compatibility.</h3><p>Keep existing ships, applications, and data working as the system evolves. Treat continuity across upgrades as a core engineering requirement.</p></article>
+          <article><h3>A recognized deployment authority.</h3><p>Establish UDI as a recognized authority for Urbit software deployment, with clear release practices and accountability.</p></article>
+        </div>
+        <p class="content-kicker initiative-group">Further research directions</p>
         <div class="work-list">
           <article><h3>Urbit-native AI harnesses.</h3><p>Develop foundations for AI agents that operate within Urbit, with persistent state and actions that can be inspected.</p></article>
           <article><h3>An AI observability lab bench.</h3><p>Explore a lab bench built on Urbit’s Solid State interpreter for observing and understanding AI systems as they run.</p></article>
@@ -93,7 +86,7 @@
     </section>
 
     <section class="section content-section" id="reports" aria-labelledby="reports-title">
-      <div class="section__label"><span>05</span><h2 id="reports-title">Reports</h2></div>
+      <div class="section__label"><span>04</span><h2 id="reports-title">Reports</h2></div>
       <div class="section-body">
         <p class="section-lead">Research that can be examined and built on.</p>
         <div class="reading-copy"><p>Read the Azimuth security audit and find future security reports as they are published. Our reports page also links to the Urbit Systems Technical Journal.</p></div>
@@ -102,18 +95,18 @@
     </section>
 
     <section class="section content-section" id="support" aria-labelledby="support-title">
-      <div class="section__label"><span>06</span><h2 id="support-title">Support</h2></div>
+      <div class="section__label"><span>05</span><h2 id="support-title">Support</h2></div>
       <div class="section-body">
         <p class="section-lead">Help build Urbit for the long term.</p>
         <div class="support-options">
           <article><h3>Contribute.</h3><p>Find ways to get involved, offer AI inference resources, or tell us about a community project.</p><a class="donate" href="/contribute/">Ways to contribute <span aria-hidden="true">↗</span></a></article>
-          <article><h3>Donate.</h3><p>Give through Stripe, explore the tax-loss harvesting calculator, or arrange crypto and special gifts.</p><a class="donate" href="/donate/">Donation options <span aria-hidden="true">↗</span></a><a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Donate.</h3><p>Give through Stripe, explore the tax-loss harvesting calculator, or arrange crypto and special gifts.</p><div class="donation-actions"><a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a><a class="donate" href="/donate/">More Details <span aria-hidden="true">↗</span></a></div></article>
         </div>
       </div>
     </section>
 
     <section class="section content-section" id="community-projects" aria-labelledby="projects-title">
-      <div class="section__label"><span>07</span><h2 id="projects-title">Community projects</h2></div>
+      <div class="section__label"><span>06</span><h2 id="projects-title">Community projects</h2></div>
       <div class="section-body">
         <p class="section-lead">A foundation for work across the ecosystem.</p>
         <div class="reading-copy"><p>Urbit grows through the people building software, tools, and services around it. Explore public Hoon repositories, or share a project with UDI.</p></div>
@@ -125,7 +118,7 @@
     </section>
 
     <section class="section content-section community-stats" id="community-stats" aria-labelledby="stats-title">
-      <div class="section__label"><span>08</span><h2 id="stats-title">Community stats</h2></div>
+      <div class="section__label"><span>07</span><h2 id="stats-title">Community stats</h2></div>
       <span id="network" class="anchor-alias" aria-hidden="true"></span>
       <div class="network__intro"><p>Public development across the Urbit open source ecosystem.</p><p class="data-state data-state--{{.Snapshot.Status}}">{{.Freshness}}</p></div>
 {{if .IsDraft}}

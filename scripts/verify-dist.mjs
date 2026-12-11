@@ -39,13 +39,13 @@ const PAGE_MARKERS = new Map([
   ["dist/tax-planner/index.html", [
     'id="st2026"', 'id="lt2026"', 'id="donationLink"',
     'href="/donate/#stripe"', 'type="module" src="./planner.mjs"',
+    'id="stripe"', '<stripe-buy-button', 'src="https://js.stripe.com/v3/buy-button.js"',
   ]],
   ["dist/index.html", [
     "Urbit Development Institute",
     'id="about"',
     'id="mission"',
     'id="initiatives"',
-    'id="roadmap"',
     'id="reports"',
     'id="support"',
     'id="community-stats"',

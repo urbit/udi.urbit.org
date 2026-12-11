@@ -2,13 +2,14 @@
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/><title>Tax-loss &amp; giving — Urbit Development Institute</title>
 
-<meta name="description" content="Explore estimated 2026 federal tax effects of selling an investment at a loss and donating cash to charity. Your financial inputs stay in your browser.">
+<meta name="description" content="Explore estimated 2026 federal tax effects of selling an investment at a loss and donating cash to charity. Calculations run in your browser.">
 <link rel="canonical" href="https://udi.urbit.org/tax-planner/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 <meta name="theme-color" content="#ededed">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="./planner.css">
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
 </head>
 <body class="method-page planner-page">
 <a class="skip-link" href="#assumptions">Skip to calculator</a>
@@ -25,7 +26,7 @@
     <p class="method-kicker">2026 / U.S. federal taxes</p>
     <h1>Tax-loss<br>&amp; giving.</h1>
     <p class="method-lede">What if you sold an investment at a loss and gave some of the proceeds?</p>
-    <div class="planner-meta"><span>Interactive estimate</span><span>Your numbers stay in your browser</span></div>
+    <div class="planner-meta"><span>Interactive estimate</span><span>Calculated in your browser</span></div>
   </div>
 
 <div class="grid">
@@ -69,7 +70,7 @@
 
 <details class="advanced-drawer" id="giftAdvanced"><summary><span class="drawer-label">Include other 2026 charitable gifts</span><small class="drawer-sub">Optional cash donations outside this sale</small></summary><div class="drawer-content"><div class="field"><label class="label" for="otherCharity">Other qualifying 2026 cash donations</label><div class="money"><input class="input" id="otherCharity" min="0" step="0.01" type="number" value="0"/></div><p class="help">Include gifts to other qualifying charities; deduction floors and ceilings consider total giving.</p></div></div></details></section>
 
-<div class="form-actions"><button class="reset" id="reset" type="button">Reset example</button><span class="privacy">No data is stored or transmitted</span></div>
+<div class="form-actions"><button class="reset" id="reset" type="button">Reset example</button><span class="privacy">Calculator inputs aren’t saved or submitted</span></div>
 </aside>
 <section class="results" aria-label="Estimated results"><noscript><p class="notice">Enable JavaScript to use this calculator. You can still <a href="/donate/">visit the UDI donation page</a>.</p></noscript>
 <div class="notice" hidden="" id="warning" role="status" aria-live="polite"></div>
@@ -114,7 +115,17 @@
 </section></div></details></section>
 
 
-<section class="panel donor"><h3>Support the Urbit Development Institute</h3><p>Explore your estimate, then visit UDI’s donation page for payment options. Your calculator inputs are not sent to the donation page. Keep appropriate receipts and confirm the deduction available to you.</p><a class="donate donate-link" href="/donate/#stripe" id="donationLink">Continue to Stripe donation form <span aria-hidden="true">→</span></a></section>
+<section class="panel donor" id="stripe" aria-labelledby="donor-title">
+<h3 id="donor-title">Support the Urbit Development Institute</h3>
+<p>Choose an amount below to donate through Stripe. Your calculator inputs do not set the payment amount. Keep appropriate receipts and confirm the deduction available to you.</p>
+<stripe-buy-button
+          buy-button-id="buy_btn_1Ui5CCE5gv2UmLtJXDKONGw8"
+          publishable-key="pk_live_51UaJHzE5gv2UmLtJrg04mASLTdNnY9ae1NBqzm5GcvGJ6zydiVoZLaPiAZHBSh5SxLuWc7QbjPkUIaiYMVUo4vL100nfb6kuPe"
+          >
+        </stripe-buy-button>
+<noscript><p>Card donations require JavaScript. You can also email <a href="mailto:donations@urbit.org">donations@urbit.org</a>.</p></noscript>
+<p><a href="/donate/" id="donationLink">More donation details <span aria-hidden="true">↗</span></a></p>
+</section>
 <section class="panel info"><h2>How this estimate works</h2>
 <details><summary>Why is the donation's benefit calculated separately?</summary><p>Harvesting a qualifying capital loss may reduce tax on capital gains and, within limits, ordinary income. A qualifying cash gift may also generate a separate deduction. We compare <strong>sell only</strong> with <strong>sell + gift</strong> to isolate the additional deduction-related tax benefit. This does not mean donating increases the amount of cash the donor retains.</p></details>
 <details><summary>Standard deduction vs. itemizing in 2026</summary><p>The selected choice controls 2026. Future forecast years automatically choose the lower modeled tax outcome. Non-itemizers may deduct up to $1,000 in qualifying cash contributions ($2,000 married filing jointly) in addition to the standard deduction, subject to IRS conditions. Itemizers face a 0.5%-of-AGI floor, general cash gift ceiling of 60% of AGI, and potential high-income itemized deduction limitations. A taxpayer can have a larger theoretical itemized deduction but still be better off using the standard deduction.</p></details>
@@ -128,7 +139,7 @@
   <p>Urbit Development Institute</p>
   <p><a href="/donate/">Donate <span aria-hidden="true">↗</span></a></p>
   <p>2026 federal estimates</p>
-  <p class="planner-disclaimer">Educational estimates, not tax or investment advice. No personal financial data leaves this page.</p>
+  <p class="planner-disclaimer">Educational estimates, not tax or investment advice. Calculations run locally; donation payments are handled by Stripe.</p>
 </footer>
 </div>
 <script type="module" src="./planner.mjs"></script>

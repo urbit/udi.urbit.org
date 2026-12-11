@@ -146,20 +146,23 @@ footer {
 .work-list h3, .support-options h3 { max-width: 25ch; margin: 0 0 1.5rem; font-size: clamp(1.25rem, 2vw, 2rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.055em; }
 .work-list p, .support-options p { max-width: 48ch; margin: 0; }
 .content-kicker { margin: 0 0 2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.02em; }
-.proposal-status { max-width: 60ch; margin: 0 0 2rem; padding: 1rem; border: 1px solid var(--ink); }
-.proposal-status strong { display: block; margin-bottom: 0.5rem; }
 .risk-list { margin-top: 3rem; }
 .risk-list details { border-top: 1px solid var(--line); }
 .risk-list details:last-child { border-bottom: 1px solid var(--line); }
-.risk-list summary { padding: 1.25rem 0; cursor: pointer; }
-.risk-list details[open] summary { font-weight: 700; }
-.risk-list p { max-width: 60ch; margin: 0; padding: 0 0 1.5rem; }
-.roadmap-next { margin-top: clamp(5rem, 10vw, 9rem); }
+.risk-list summary { position: relative; padding: 1.25rem 0 1.25rem 2rem; list-style: none; cursor: pointer; }
+.risk-list summary::marker { content: ""; }
+.risk-list summary::-webkit-details-marker { display: none; }
+.risk-list summary::before, .risk-list summary::after { content: ""; position: absolute; left: 0.125rem; top: calc(1.25rem + 0.675em); width: 0.75rem; height: 1px; background: var(--ink); }
+.risk-list summary::after { transform: rotate(90deg); }
+.risk-list details[open] summary::after { display: none; }
+.risk-list p { max-width: calc(60ch + 2rem); margin: 0; padding: 0 0 1.5rem 2rem; }
+.initiative-group { margin-top: clamp(5rem, 10vw, 9rem); }
 .section-link { max-width: 38rem; margin-top: 2.5rem; gap: 1.5rem; }
 .support-options { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 4rem); margin-top: 4rem; }
 .support-options article { border-top: 1px solid var(--ink); padding-top: 1.5rem; }
 .support-options .donate { margin-top: 2rem; }
-.support-options .donate-button { margin-top: 1.5rem; }
+.donation-actions { display: flex; align-items: stretch; gap: 1rem; margin-top: 2rem; }
+.donation-actions .donate { flex: 1; gap: 1rem; margin-top: 0; }
 .link-list { max-width: 48rem; margin-top: 2.5rem; }
 .link-list .donate + .donate { border-top: 0; }
 .anchor-alias { display: block; scroll-margin-top: 1rem; }

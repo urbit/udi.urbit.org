@@ -75,7 +75,7 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 	for page, markers := range map[string][]string{
 		"index.html": {
 			`id="community-stats"`, `href="/methodology/"`, `href="https://network.urbit.org"`,
-			"Full proposal submitted.", "Funding has not been awarded.",
+			"Urbit OS hardening.", "submitted a full proposal", "Funding has not been awarded.",
 			`href="/reports/"`, `href="/contribute/"`,
 		},
 		"methodology/index.html": {"How the numbers are counted.", "All-time contributor", "Methodology v2026-08-12.1"},
@@ -93,7 +93,7 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 			"We’re developing a guide", `id="how-to"`, `id="ai-inference"`, `id="community-projects"`,
 			`href="mailto:kenny@urbit.org?subject=`,
 		},
-		"tax-planner/index.html": {`id="donationLink"`},
+		"tax-planner/index.html": {`id="stripe"`, "<stripe-buy-button", `id="donationLink"`},
 	} {
 		contents, err := os.ReadFile(filepath.Join(output, page))
 		if err != nil {

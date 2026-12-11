@@ -58,12 +58,17 @@ function page() {
   return { get, input, estimates, drawers, downloads };
 }
 
-test('the UI starts with the documented example and a real donation link', () => {
+test('the UI starts with the documented example and the configured Stripe donation form', () => {
   const p = page();
   assert.equal(p.get('saved26').textContent, '$785');
   assert.equal(p.get('giftBenefit').textContent, '$125');
   assert.equal(p.get('warning').hidden, true);
-  assert.match(html, /href="\/donate\/#stripe" id="donationLink"/);
+  assert.match(html, /href="\/donate\/" id="donationLink"/);
+  const donationPage = fs.readFileSync(new URL('../site/donate.html.tmpl', import.meta.url), 'utf8');
+  const stripeForm = /<stripe-buy-button\b[\s\S]*?<\/stripe-buy-button>/;
+  assert.ok(stripeForm.test(html));
+  assert.equal(html.match(stripeForm)[0], donationPage.match(stripeForm)[0]);
+  assert.match(html, /<script async src="https:\/\/js\.stripe\.com\/v3\/buy-button\.js"><\/script>/);
   assert.ok(!html.includes('gainsSimple'));
 });
 

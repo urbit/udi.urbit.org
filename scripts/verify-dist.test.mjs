@@ -7,7 +7,7 @@ import test from "node:test";
 import { verifyDist } from "./verify-dist.mjs";
 
 const STATIC_FILES = new Map([
-  ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/#stripe">Donate</a><script type="module" src="./planner.mjs"></script>'],
+  ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/#stripe">Donate</a><section id="stripe"><stripe-buy-button></stripe-buy-button></section><script src="https://js.stripe.com/v3/buy-button.js"></script><script type="module" src="./planner.mjs"></script>'],
   ["tax-planner/planner.css", ".planner-page { color: var(--ink); }"],
   ["tax-planner/model.mjs", 'export const defaults = {};'],
   ["tax-planner/planner.mjs", 'import { defaults } from "./model.mjs";'],
@@ -45,7 +45,7 @@ async function fixture(t) {
 
   await write(root, "dist/index.html", `<!doctype html>
 <title>Urbit Development Institute</title>
-<main>${["about", "mission", "initiatives", "roadmap", "reports", "support", "community-stats"].map(id => `<section id="${id}"></section>`).join("")}</main>
+<main>${["about", "mission", "initiatives", "reports", "support", "community-stats"].map(id => `<section id="${id}"></section>`).join("")}</main>
 `);
   await write(root, "dist/methodology/index.html", `<!doctype html>
 <body class="method-page"><h1>How the numbers are counted.</h1><p>Methodology v1</p></body>
