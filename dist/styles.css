@@ -431,11 +431,19 @@ footer p:last-child { text-align: right; color: var(--muted); }
 .donate-cta noscript p { margin: 0; }
 .donate-cta > p { margin: 0; max-width: 58ch; }
 .content-heading { max-width: 24ch; margin: 0 0 2rem; font-size: clamp(1.8rem, 3.25vw, 3.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.065em; }
-.report--page { padding: 0; border-bottom: 0; }
-.report--page h2 { margin: clamp(2rem, 4vw, 4rem) 0 2rem; font-size: clamp(2rem, 4.75vw, 5rem); font-weight: 400; line-height: 1; letter-spacing: -0.065em; }
-.report--page h2 a { display: flex; justify-content: space-between; gap: 1rem; text-decoration: none; }
-.report--page h2 a span { flex: 0 0 auto; font-size: 0.5em; }
-.report--page > p + p { margin-top: 1.5rem; }
+.report-collection .reports__list { margin-top: 2.5rem; }
+.report--entry { padding: 1.5rem 0 3rem; }
+.report--entry h3 { margin: 2rem 0 1.5rem; font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.1; letter-spacing: -0.055em; }
+.report--entry > p + p { margin-top: 1.5rem; }
+.report--entry .section-link { max-width: 24rem; font-size: 0.8rem; }
+.resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: 2.5rem; }
+.resource-card { display: flex; flex-direction: column; min-width: 0; padding-top: 1.5rem; border-top: 1px solid var(--ink); scroll-margin-top: 1rem; }
+.resource-card .content-kicker { margin-bottom: 1.5rem; }
+.resource-card h3 { max-width: 22ch; margin: 0 0 1.5rem; font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.055em; }
+.resource-copy { margin-bottom: 2.5rem; }
+.resource-copy p { margin: 0; }
+.resource-copy p + p { margin-top: 1.5rem; }
+.resource-card > .donate { margin-top: auto; gap: 1rem; font-size: 0.8rem; }
 .how-list { max-width: 58ch; padding-left: 1.5rem; }
 .how-list li { padding-left: 0.5rem; margin-bottom: 1.5rem; }
 .page-jumps { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2.5rem; font-size: 0.8rem; text-transform: uppercase; }
@@ -457,7 +465,7 @@ footer p:last-child { text-align: right; color: var(--muted); }
   .hero__foot nav { justify-content: flex-start; }
   .section__label { grid-template-columns: 3rem 1fr; }
   .section-body { margin-left: 0; }
-  .work-list, .support-options { grid-template-columns: 1fr; }
+  .work-list, .support-options, .resource-grid { grid-template-columns: 1fr; }
   .support-options { gap: 3rem; }
   .report__meta { flex-wrap: wrap; }
   .mission__statement, .network__intro, .draft-notice, .metric-grid, .core, .methodology, .reports__body, .contribute__body { margin-left: 0; }

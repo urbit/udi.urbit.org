@@ -87,7 +87,7 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 		},
 		"reports/index.html": {
 			"Azimuth security audit", "Urbit+Security+Audit+-+June+17th.pdf",
-			"Future security reports", `href="https://ustj.urbit.org"`,
+			"New reports will be added", `href="https://ustj.urbit.org"`,
 		},
 		"contribute/index.html": {
 			"We’re developing a guide", `id="how-to"`, `id="ai-inference"`, `id="community-projects"`,
