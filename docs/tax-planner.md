@@ -1,6 +1,6 @@
 # Tax-loss harvesting and giving planner
 
-The public route is `/tax-planner/`, linked from `/donate/`. The calculator links back to UDI's donation page; it does not submit financial inputs or prefill a payment amount. The year is explicitly **2026**. This is an educational estimate for recognized losses on investment capital assets and qualifying cash gifts to public charities.
+The public route is `/tax-planner/`, linked from `/donate/`. The donation section below the calculator embeds the same Stripe Buy Button as the donation page and links back for other giving options. Calculator inputs are not submitted or used to prefill a payment amount; the donor enters the actual amount separately in Stripe. The year is explicitly **2026**. This is an educational estimate for recognized losses on investment capital assets and qualifying cash gifts to public charities.
 
 ## Development and deployment
 
@@ -11,7 +11,7 @@ node scripts/verify-dist.mjs
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Open `http://127.0.0.1:4173/tax-planner/`. After editing sources, rebuild and refresh. The calculator needs no API keys, database, package installation, or external JavaScript libraries. ES modules require HTTP hosting; opening the HTML file directly with `file://` is not supported.
+Open `http://127.0.0.1:4173/tax-planner/`. After editing sources, rebuild and refresh. The calculation code needs no API keys, database, package installation, or external JavaScript libraries. The donation embed loads Stripe's Buy Button script and uses UDI's existing public payment configuration. ES modules require HTTP hosting; opening the HTML file directly with `file://` is not supported.
 
 - `site/tax-planner/index.html`: markup, navigation, explanatory copy.
 - `site/tax-planner/planner.css`: calculator layout and controls, using the shared `/styles.css` font, palette, header, and footer.
@@ -74,7 +74,7 @@ For cross-origin hosting, use the exact trusted widget origin in that comparison
 
 Automated tests cover the default result, all filing statuses, tax brackets and capital-gain stacking, low-income carryovers, partial use, ST/LT netting, deduction warnings, gift limits, charitable carryover ordering/expiration, NIIT, invalid input, horizons, CSV, donation presets, custom gifts, and reset. Event tests use a minimal DOM, so browser QA is still required.
 
-Before release, run the repository checks and verify the actual page at desktop, tablet, and phone widths; keyboard focus and labels; warnings and recovery; forecast expansion; CSV download; donation navigation; and iframe resizing if used. Confirm calculator inputs cause no outgoing requests. Payment completion remains a separate Stripe verification task.
+Before release, run the repository checks and verify the actual page at desktop, tablet, and phone widths; keyboard focus and labels; warnings and recovery; forecast expansion; CSV download; the embedded donation form; and iframe resizing if used. Confirm calculator values are not submitted or used to prefill Stripe. The donation embed makes its own Stripe requests; payment completion remains a separate Stripe verification task.
 
 Tax-professional review of the supported assumptions, charity eligibility, and remaining approximations is still required before representing the model as reviewed. Automated tests do not provide that sign-off.
 

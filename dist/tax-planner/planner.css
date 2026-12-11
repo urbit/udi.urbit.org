@@ -184,7 +184,8 @@
 .forecast-table td, .forecast-table th { padding: .85rem .65rem; text-align: right; border-bottom: 1px solid var(--line); }
 .forecast-table td:first-child, .forecast-table th:first-child { text-align: left; }
 .donor p, .info p, .info li { font-size: .8rem; line-height: 1.6; }
-.donate-link { margin-top: 1.5rem; gap: 1rem; font-size: .8rem; }
+.donor { scroll-margin-top: 1rem; }
+.donor stripe-buy-button { display: block; margin-block: 2rem; }
 .info details { padding-block: 1rem; border-top: 1px solid var(--line); }
 .info summary { cursor: pointer; font-size: .8rem; line-height: 1.6; }
 .info a { overflow-wrap: anywhere; }

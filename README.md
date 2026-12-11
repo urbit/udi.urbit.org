@@ -2,7 +2,7 @@
 
 Source for `udi.urbit.org`, its public GitHub ecosystem metrics, and published technical reports.
 
-The project is intentionally static. A Go command collects and validates aggregate GitHub data, then renders a dependency-free HTML/CSS site into `dist/`. The deployed site requires no server or database. The donation page uses Stripe's hosted Buy Button. The browser-only calculator at `/tax-planner/` uses first-party JavaScript modules and does not send or store financial inputs.
+The project is intentionally static. A Go command collects and validates aggregate GitHub data, then renders a dependency-free HTML/CSS site into `dist/`. The deployed site requires no server or database. The donation page and calculator embed Stripe's hosted Buy Button. Calculations at `/tax-planner/` use first-party JavaScript modules and do not submit or save calculator inputs; donation payments are handled separately by Stripe.
 
 ## Status
 
@@ -243,7 +243,7 @@ vercel.json              static deployment configuration
 
 The build renders the homepage, `/reports/`, `/contribute/`, `/donate/`, and `/methodology/`, and copies the calculator to `/tax-planner/`. Support is a homepage section; the content pages use top-level routes. The displayed community metrics are active repositories and all-time contributors; the collector's snapshot schema is unchanged.
 
-Every page has a Donate button pointing to `/donate/#stripe`. The donation page embeds a Stripe Buy Button backed by an existing Stripe Payment Link; set its `buy-button-id` and `publishable-key` in `site/donate.html.tmpl` from the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. Crypto, special gifts, AI inference, and community project inquiries use UDI's existing contact address until dedicated contribution links are available. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
+Every page has a Donate button pointing to `/donate/#stripe`. The donation page and the donation section below the calculator embed the same Stripe Buy Button backed by an existing Stripe Payment Link. Keep its `buy-button-id` and `publishable-key` in sync in `site/donate.html.tmpl` and `site/tax-planner/index.html`, using the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. Crypto, special gifts, AI inference, and community project inquiries use UDI's existing contact address until dedicated contribution links are available. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
 
 ## Vercel Deployment
 
