@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Security audits, research, and Urbit Improvement Proposals, with links to the Azimuth audit and the Urbit Systems Technical Journal.">
+  <meta name="description" content="Reports on Urbit, including audits and security disclosures, plus links to the Urbit Systems Technical Journal and Urbit Improvement Proposals.">
   <meta name="theme-color" content="#ededed">
   <title>Reports — Urbit Development Institute</title>
   <link rel="canonical" href="https://udi.urbit.org/reports/">
@@ -23,37 +23,47 @@
     <div class="method-hero">
       <p class="method-kicker">Reports / Research</p>
       <h1>Open to review.</h1>
-      <p class="method-lede">Security audits, technical research, and improvement proposals for a more dependable Urbit.</p>
+      <p class="method-lede">Technical reports on Urbit, with further reading and resources from across the ecosystem.</p>
     </div>
-    <section class="method-section" aria-labelledby="audit-title">
-      <div class="method-section__label"><span>01</span><span>Security audit</span></div>
-      <article class="report report--page">
-        <div class="report__meta"><span>Bloctrax / Azimuth</span><time datetime="2018-06-17">17 June 2018</time></div>
-        <h2 id="audit-title"><a href="https://urbit-development-institute.s3.us-east-2.amazonaws.com/Urbit+Security+Audit+-+June+17th.pdf" target="_blank" rel="noopener noreferrer">Azimuth security audit <span aria-hidden="true">↗</span></a></h2>
-        <p>Published as the <em>Urbit Constitution Security Audit</em>, this review examines the Solidity smart contracts behind Urbit’s identity and ownership infrastructure.</p>
-        <p>Bloctrax evaluated the contracts’ design, implementation, and test coverage through manual review and automated analysis. The report includes findings and remediation recommendations.</p>
-        <a class="donate section-link" href="https://urbit-development-institute.s3.us-east-2.amazonaws.com/Urbit+Security+Audit+-+June+17th.pdf" target="_blank" rel="noopener noreferrer">Read the audit PDF <span aria-hidden="true">↗</span></a>
-      </article>
-    </section>
-    <section class="method-section" id="uips" aria-labelledby="uips-title">
-      <div class="method-section__label"><span>02</span><span>UIPs</span></div>
-      <div class="method-copy">
-        <h2 class="content-heading" id="uips-title">Urbit Improvement Proposals.</h2>
-        <p>Urbit Improvement Proposals (UIPs) document proposed changes to Urbit, explain design decisions, and collect technical feedback from the community. They cover technical standards, development processes, and informational guidance, making core development decisions visible and open to participation.</p>
-        <p>The public repository tracks past and ongoing proposals and their current status. UIP-0001 explains how to develop, submit, and review a proposal.</p>
-        <div class="link-list">
-          <a class="donate" href="https://github.com/urbit/UIPs" target="_blank" rel="noopener noreferrer">Browse the proposals <span aria-hidden="true">↗</span></a>
-          <a class="donate" href="https://github.com/urbit/UIPs/blob/main/UIPS/UIP-0001.md" target="_blank" rel="noopener noreferrer">Read the UIP guidelines <span aria-hidden="true">↗</span></a>
-        </div>
+    <section class="method-section" id="reports" aria-labelledby="reports-title">
+      <div class="method-section__label"><span>01</span><h2 id="reports-title">Reports</h2></div>
+      <div class="report-collection">
+        <div class="method-copy"><p>Audits, security disclosures, research, and other technical reports are collected here. New reports will be added as they are published.</p></div>
+        <ol class="reports__list" role="list" aria-label="Published reports">
+          <li>
+            <article class="report report--entry" aria-labelledby="audit-title">
+              <div class="report__meta"><span>Security audit / Bloctrax</span><time datetime="2018-06-17">17 June 2018</time></div>
+              <h3 id="audit-title"><a href="https://urbit-development-institute.s3.us-east-2.amazonaws.com/Urbit+Security+Audit+-+June+17th.pdf" target="_blank" rel="noopener noreferrer">Azimuth security audit <span aria-hidden="true">↗</span></a></h3>
+              <p>Published as the <em>Urbit Constitution Security Audit</em>, this review examines the Solidity smart contracts behind Urbit’s identity and ownership infrastructure.</p>
+              <p>Bloctrax evaluated the contracts’ design, implementation, and test coverage through manual review and automated analysis. The report includes findings and remediation recommendations.</p>
+              <a class="donate section-link" href="https://urbit-development-institute.s3.us-east-2.amazonaws.com/Urbit+Security+Audit+-+June+17th.pdf" target="_blank" rel="noopener noreferrer">Read the audit PDF <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
-    <section class="method-section" aria-labelledby="future-title">
-      <div class="method-section__label"><span>03</span><span>Future reports</span></div>
-      <div class="method-copy"><h2 class="content-heading" id="future-title">More security reports to come.</h2><p>Future security reports and technical reviews will be shared here as they are published.</p></div>
-    </section>
-    <section class="method-section" aria-labelledby="journal-title">
-      <div class="method-section__label"><span>04</span><span>Technical journal</span></div>
-      <div class="method-copy"><h2 class="content-heading" id="journal-title">Urbit Systems Technical Journal.</h2><p>Read further research and technical writing about Urbit in the Urbit Systems Technical Journal.</p><a class="donate section-link" href="https://ustj.urbit.org" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a></div>
+    <section class="method-section" id="technical-resources" aria-labelledby="resources-title">
+      <div class="method-section__label"><span>02</span><h2 id="resources-title">Technical resources</h2></div>
+      <div>
+        <div class="method-copy"><p>Explore further research, design discussions, and ways to participate in Urbit’s development.</p></div>
+        <div class="resource-grid">
+          <article class="resource-card" id="journal" aria-labelledby="journal-title">
+            <p class="content-kicker">Journal</p>
+            <h3 id="journal-title">Urbit Systems Technical Journal.</h3>
+            <div class="resource-copy"><p>Read research and technical writing about the Urbit system.</p></div>
+            <a class="donate" href="https://ustj.urbit.org" target="_blank" rel="noopener noreferrer">Visit the journal <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="resource-card" id="uips" aria-labelledby="uips-title">
+            <p class="content-kicker">Proposals</p>
+            <h3 id="uips-title">Urbit Improvement Proposals.</h3>
+            <div class="resource-copy">
+              <p>Follow proposed changes to Urbit and the design decisions behind them. UIPs cover technical standards, development processes, and informational guidance.</p>
+              <p>To contribute a proposal, read the <a href="https://github.com/urbit/UIPs/blob/main/UIPS/UIP-0001.md" target="_blank" rel="noopener noreferrer">UIP guidelines</a>.</p>
+            </div>
+            <a class="donate" href="https://github.com/urbit/UIPs" target="_blank" rel="noopener noreferrer">Browse the proposals <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="method-footer"><p>Urbit Development Institute</p><p><a href="/">Back to overview <span aria-hidden="true">↗</span></a></p><p>Site updated 10 Dec 2026 / methodology v2026-08-12.1</p></footer>
