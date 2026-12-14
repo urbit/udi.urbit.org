@@ -20,57 +20,62 @@
     </nav>
   </header>
 
-  <main class="method-main" id="methodology-content">
-    <div class="method-hero">
-      <p class="method-kicker">Community stats / methodology</p>
+  <main class="method-main methodology-main" id="methodology-content">
+    <div class="methodology-hero">
+      <a class="methodology-back" href="/#community-stats"><span aria-hidden="true">←</span> Community stats</a>
       <h1>How the numbers are counted.</h1>
-      <p class="method-lede">The site reports observable public development activity across the Urbit ecosystem. The figures are useful indicators, not an exhaustive census of everyone who contributes to Urbit.</p>
-      <dl class="method-meta">
-        <div><dt>Version</dt><dd>{{.Snapshot.MethodologyVersion}}</dd></div>
+      <p class="methodology-summary">These figures describe public software development across Urbit. They track activity and contributors in the GitHub repositories included in our dataset.</p>
+      <dl class="methodology-meta">
         <div><dt>Source</dt><dd>Public GitHub activity</dd></div>
         <div><dt>Active window</dt><dd>Trailing six months</dd></div>
+        <div><dt>Methodology version</dt><dd>{{.Snapshot.MethodologyVersion}}</dd></div>
       </dl>
     </div>
 
-    <section class="method-section" aria-labelledby="definitions-title">
-      <div class="method-section__label"><span>01</span><h2 id="definitions-title">Definitions</h2></div>
-      <div class="method-definitions">
+    <section class="methodology-section" aria-labelledby="definitions-title">
+      <h2 id="definitions-title">What the numbers mean</h2>
+      <div class="metric-definitions">
         <article>
-          <h3>Included repository</h3>
-          <p>A public repository that is not a fork, archived, or disabled and that GitHub identifies as containing Hoon. Approved core exceptions, currently <code>urbit/urbit</code> and <code>urbit/vere</code>, are also included.</p>
+          <h3>Active repositories</h3>
+          <p>Included repositories with at least one default-branch commit or merged pull request in the six calendar months before collection.</p>
         </article>
         <article>
-          <h3>Active repository</h3>
-          <p>An included repository with at least one default-branch commit or merged pull request during the trailing six calendar months.</p>
+          <h3>All-time contributors</h3>
+          <p>Unique, identifiable non-bot accounts in GitHub’s contributor records or credited as authors of merged pull requests across the included repositories.</p>
         </article>
-        <article>
-          <h3>All-time contributor</h3>
-          <p>A unique, identifiable non-bot account represented in GitHub’s contributor aggregation or as the author of a merged pull request across the current included repository set.</p>
-        </article>
+      </div>
+      <p class="methodology-note">The ecosystem total counts each GitHub account once. Core repository counts are separate breakdowns: an account can appear in both, so those rows should not be added together.</p>
+    </section>
+
+    <section class="methodology-section" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">Which repositories are included</h2>
+      <div class="methodology-copy">
+        <p>We discover repositories through Urbit-related organizations, a global GitHub search for Hoon, and reviewed inclusion and exclusion rules.</p>
+        <ul>
+          <li>Repositories must be public, not forks, and neither archived nor disabled.</li>
+          <li>GitHub must identify Hoon in the repository’s languages, unless it is an approved core exception.</li>
+          <li><code>urbit/urbit</code> and <code>urbit/vere</code> are core exceptions, so the operating system and runtime remain represented regardless of language classification.</li>
+        </ul>
       </div>
     </section>
 
-    <section class="method-section" aria-labelledby="collection-title">
-      <div class="method-section__label"><span>02</span><h2 id="collection-title">Collection</h2></div>
-      <div class="method-copy">
-        <p>Repository discovery combines configured Urbit-related organizations, a global search for public Hoon repositories, and audited manual inclusion and exclusion rules.</p>
-        <p>Contributors are deduplicated using GitHub’s numeric user IDs. The public dataset contains aggregate counts only—no contributor IDs, logins, names, email addresses, or email hashes are published.</p>
+    <section class="methodology-section" aria-labelledby="collection-title">
+      <h2 id="collection-title">How data is collected</h2>
+      <div class="methodology-copy">
+        <p>GitHub’s numeric user IDs let us count an account once across repositories. Only aggregate counts are published; contributor IDs, logins, names, email addresses, and email hashes are not included in the public dataset.</p>
+        <p>We publish a new snapshot only after every required request and page of results completes, both core repositories are present, and validation passes. If collection fails, the last complete snapshot stays online. Missing data is shown as a dash, never a measured zero.</p>
       </div>
     </section>
 
-    <section class="method-section" aria-labelledby="reliability-title">
-      <div class="method-section__label"><span>03</span><h2 id="reliability-title">Reliability</h2></div>
-      <div class="method-copy">
-        <p>A new snapshot is published only when every required request and pagination chain completes, both core repositories are present, and aggregate validation passes.</p>
-        <p>If collection is incomplete or GitHub returns an error, the last known-good snapshot remains published. Missing data is never presented as a measured zero.</p>
-      </div>
-    </section>
-
-    <section class="method-section" aria-labelledby="limits-title">
-      <div class="method-section__label"><span>04</span><h2 id="limits-title">Limits</h2></div>
-      <div class="method-copy">
-        <p>Mixed-language repositories that GitHub does not classify as Hoon may be missed outside configured organizations. Anonymous and unlinked commits are excluded rather than guessed.</p>
-        <p>Issues, reviews, comments, off-repository documentation, operations, design, community work, and other non-code contributions are not counted. GitHub’s contributor aggregation may also lag or omit identities it cannot link.</p>
+    <section class="methodology-section" aria-labelledby="limits-title">
+      <h2 id="limits-title">What the numbers miss</h2>
+      <div class="methodology-copy">
+        <ul>
+          <li>Mixed-language repositories outside the configured organizations may be missed if GitHub does not classify them as Hoon.</li>
+          <li>Anonymous or unlinked commit authors are excluded. GitHub’s contributor records can also lag or omit accounts it cannot identify.</li>
+          <li>Issues, reviews, comments, documentation outside these repositories, operations, design, and community work are not counted.</li>
+        </ul>
+        <p>These are indicators of public development activity, not a census of everyone who contributes to Urbit.</p>
       </div>
     </section>
   </main>
