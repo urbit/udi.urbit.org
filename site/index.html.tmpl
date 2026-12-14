@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/styles.css">
   <title>Urbit Development Institute</title>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#about">Skip to content</a>
   <div class="home-intro">
     <header class="method-header">
@@ -26,22 +26,31 @@
       </h1>
       <div class="hero__foot">
         <p>Security, reliability,<br>and the long term.</p>
-        <nav aria-label="Page sections">
-          <a href="#mission">mission</a><span aria-hidden="true">/</span>
-          <a href="#initiatives">initiatives</a><span aria-hidden="true">/</span>
-          <a href="#support">support</a><span aria-hidden="true">/</span>
-          <a href="#community-stats">community stats</a>
-        </nav>
       </div>
     </div>
   </div>
+  <nav class="section-nav" aria-label="Page sections">
+    <div class="section-nav__links">
+      <a href="#mission">mission</a><span aria-hidden="true">/</span>
+      <a href="#initiatives">initiatives</a><span aria-hidden="true">/</span>
+      <a href="#support">support</a><span aria-hidden="true">/</span>
+      <a href="#community-stats">community stats</a>
+    </div>
+  </nav>
 
   <main>
     <section class="section content-section" id="about" aria-labelledby="about-title">
       <div class="section__label"><span>01</span><h2 id="about-title">About</h2></div>
       <div class="section-body">
-        <p class="section-lead">A durable foundation for a computing system people can own.</p>
-        <div class="reading-copy"><p>The Urbit Development Institute (UDI) supports research and development for Urbit: an open source computing system people can own, operate, and build on.</p><p>Our work focuses on the foundations that let Urbit endure, from its runtime and operating system to software releases and backwards compatibility.</p></div>
+        <p class="section-lead">Computing we can trust as AI grows more capable.</p>
+        <div class="reading-copy">
+          <p>The Urbit Development Institute (UDI) supports research and development for Urbit: an open source computing system people can own, operate, and build on. As artificial intelligence—and potentially superintelligence—spreads across computing, three properties of Urbit matter:</p>
+          <ol class="about-argument">
+            <li><h3>Identity for provenance and spam defense.</h3><p>Urbit gives every participant a persistent cryptographic identity. That identity layer helps establish where data comes from and gives people a basis for deciding whom to trust, accept messages from, or block as AI makes content and spam cheaper to produce.</p></li>
+            <li><h3>A network without a central provider.</h3><p>Urbit supports direct, peer-to-peer communication between independently operated nodes. As more computing concentrates in a few large providers, it offers a distributed alternative to infrastructure that makes an attractive target for exploits and a single point of failure for many users.</p></li>
+            <li><h3>A system small enough to audit.</h3><p>Urbit’s operating system and runtime comprise fewer than 250,000 lines of code, compared with more than 40 million in the Linux kernel source tree. A smaller system makes comprehensive review and hardening more tractable. Even with superintelligent tools, there is less code and complexity to account for.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -60,7 +69,7 @@
         <article class="initiative-proposal">
           <p class="content-kicker">National Science Foundation proposal</p>
           <h3 class="section-lead">Urbit OS hardening.</h3>
-          <div class="reading-copy"><p>UDI has submitted a full proposal to the National Science Foundation to strengthen Urbit’s runtime, Vere, and operating system, Arvo, and address failure modes that can leave a ship unable to recover. Funding has not been awarded.</p><p>The proposed work addresses five areas:</p></div>
+          <div class="reading-copy"><p>UDI has submitted a full proposal to the National Science Foundation to strengthen Urbit’s runtime, Vere, and operating system, Arvo, and address failure modes that can leave a ship unable to recover. Funding has not been awarded.</p><p>Urbit is currently the largest public implementation of ‘Named Data Networking’ (NDN), a project previously developed through the NSF, and we look to expand this technology to ever more users in a concrete and tangible way.</p><p>The proposed work addresses five areas:</p></div>
           <div class="risk-list">
             <details><summary>Memory safety in the C runtime</summary><p>Address memory-corruption risks in the runtime’s manually managed memory arena, its use of host operating-system signals for control flow, and its hand-written network parsers.</p></details>
             <details><summary>Agreement between jets and the specification</summary><p>Check that optimized native functions, called jets, agree with the formal specification they accelerate. Semantic differences must not silently produce divergent state or forks between peers.</p></details>
@@ -71,15 +80,15 @@
         </article>
         <p class="content-kicker initiative-group">Infrastructure and continuity</p>
         <div class="work-list">
-          <article><h3>Sponsorship activation and Infura.</h3><p>Advance sponsorship activation and Infura integration, improving the infrastructure that supports participation in the Urbit network.</p></article>
+          <article><h3>Sponsor infrastructure.</h3><p>Advance activation of the sponsorship networks that support the Urbit network, reducing single points of failure and providing tools for service providers to run reliable infrastructure nodes.</p></article>
           <article><h3>Backwards compatibility.</h3><p>Keep existing ships, applications, and data working as the system evolves. Treat continuity across upgrades as a core engineering requirement.</p></article>
-          <article><h3>A recognized deployment authority.</h3><p>Establish UDI as a recognized authority for Urbit software deployment, with clear release practices and accountability.</p></article>
+          <article><h3>Reliable software deployments.</h3><p>Support the Urbit Core Guild in improving how Urbit software is tested, released, and deployed. Develop repeatable release procedures and tools that help operators apply updates and recover when a deployment fails.</p></article>
         </div>
         <p class="content-kicker initiative-group">Further research directions</p>
         <div class="work-list">
           <article><h3>Urbit-native AI harnesses.</h3><p>Develop foundations for AI agents that operate within Urbit, with persistent state and actions that can be inspected.</p></article>
           <article><h3>An AI observability lab bench.</h3><p>Explore a lab bench built on Urbit’s Solid State interpreter for observing and understanding AI systems as they run.</p></article>
-          <article><h3>Multiplayer without subscriptions.</h3><p>Bring multiplayer software into AI-first Linux ecosystems such as Omarchy, without requiring a subscription to participate.</p></article>
+          <article><h3>Multiplayer without subscriptions.</h3><p>Give people using Linux systems such as Omarchy a way to share data and use applications together over Urbit, without paying a recurring fee to a service provider.</p></article>
           <article><h3>Defense against AI-enabled attacks.</h3><p>Develop ways to test and harden Urbit against network attacks enabled by AI.</p></article>
         </div>
       </div>
@@ -89,7 +98,7 @@
       <div class="section__label"><span>04</span><h2 id="reports-title">Reports</h2></div>
       <div class="section-body">
         <p class="section-lead">Research that can be examined and built on.</p>
-        <div class="reading-copy"><p>Find audits, security disclosures, and other technical reports as they are published, starting with the Azimuth security audit.</p><p>Explore related technical work through the <a href="/reports/#journal">Urbit Systems Technical Journal</a> and <a href="/reports/#uips">Urbit Improvement Proposals</a>.</p></div>
+        <div class="reading-copy"><p>Find audits, security disclosures, and other technical reports as they are published.</p><p>Explore related technical work through the <a href="/reports/#journal">Urbit Systems Technical Journal</a> and <a href="/reports/#uips">Urbit Improvement Proposals</a>.</p></div>
         <a class="donate section-link" href="/reports/">Read the reports <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -100,7 +109,7 @@
         <p class="section-lead">Help build Urbit for the long term.</p>
         <div class="support-options">
           <article><h3>Contribute.</h3><p>Find ways to get involved, offer AI inference resources, or tell us about a community project.</p><a class="donate" href="/contribute/">Ways to contribute <span aria-hidden="true">↗</span></a></article>
-          <article><h3>Donate.</h3><p>Give through Stripe, explore the tax-loss harvesting calculator, or arrange crypto and special gifts.</p><div class="donation-actions"><a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a><a class="donate" href="/donate/">More Details <span aria-hidden="true">↗</span></a></div></article>
+          <article><h3>Donate.</h3><p>Donate in US Dollars, determine your giving strategy, or arrange crypto contributions and special gifts in a way that works for you.</p><div class="donation-actions"><a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a><a class="donate" href="/donate/">More Details <span aria-hidden="true">↗</span></a></div></article>
         </div>
       </div>
     </section>
