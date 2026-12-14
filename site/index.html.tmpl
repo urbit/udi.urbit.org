@@ -24,6 +24,64 @@
       <h1 class="wordmark" id="site-title" aria-label="Urbit Development Institute">
         <span>Urbit</span><span>Development</span><span>Institute</span>
       </h1>
+      <fieldset class="stack">
+        <legend class="visually-hidden">Explore the Urbit software stack</legend>
+        <input class="visually-hidden" type="radio" name="layer" id="apps" aria-describedby="apps-description">
+        <label for="apps">01 Apps</label>
+        <input class="visually-hidden" type="radio" name="layer" id="arvo" aria-describedby="arvo-description" checked>
+        <label for="arvo">02 Arvo</label>
+        <input class="visually-hidden" type="radio" name="layer" id="vere" aria-describedby="vere-description">
+        <label for="vere">03 Vere</label>
+
+        <svg class="stack__drawing" viewBox="0 0 530 505" fill="none" stroke="currentColor" role="img"
+             aria-label="Applications run on Arvo, Urbit’s operating system. Arvo runs on the Vere runtime.">
+          <defs>
+            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 5L5 0"/>
+            </pattern>
+            <g id="slab">
+              <path d="M65 82 235 0 405 82V96L235 178 65 96Z" fill="var(--paper)" stroke-width="1.5"/>
+              <path d="M65 82 235 164 405 82V96L235 178 65 96Z" fill="url(#hatch)"/>
+              <path d="M235 164v14 M330 46l38 -26h55"/>
+              <circle cx="330" cy="46" r="3.5" fill="currentColor"/>
+            </g>
+            <path id="tile-row" d="M0 0h2.26v2.26H0z M2.5 0h2.26v2.26H2.5z M5 0h2.26v2.26H5z M7.5 0h2.26v2.26H7.5z"/>
+          </defs>
+          {{- /* Registration marks, guides and dimension line */}}
+          <path d="M13 20h10m-5 -5v10 M506 20h10m-5 -5v10 M13 482h10m-5 -5v10 M506 482h10m-5 -5v10"/>
+          <path d="M65 82V425 M235 15V497 M405 82V425" stroke-dasharray="4 4" opacity=".6"/>
+          <path d="M26 68V254 M26 287V427 M20 68h12 M20 427h12"/>
+          <text x="19" y="275" font-size="13">A</text>
+          {{- /* Project each 10 × 10 surface onto the same isometric plane. */}}
+          <g class="stack__apps" transform="translate(0 38)">
+            <use href="#slab"/>
+            <g transform="matrix(17 8.2 -17 8.2 235 0)" stroke-width=".065">
+              <use href="#tile-row"/>
+              <use href="#tile-row" y="2.5"/>
+              <use href="#tile-row" y="5"/>
+              <use href="#tile-row" y="7.5"/>
+            </g>
+            <text x="430" y="25">01 APPS</text>
+          </g>
+          <g class="stack__arvo" transform="translate(0 166)">
+            <use href="#slab"/>
+            <g transform="matrix(17 8.2 -17 8.2 235 0)" stroke-width=".08">
+              <path d="M0 0H10V10H0Z M1 0v10 M2 0v10 M3 0v10 M4 0v10 M5 0v10 M6 0v10 M7 0v10 M8 0v10 M9 0v10
+                       M0 1h10 M0 2h10 M0 3h10 M0 4h10 M0 5h10 M0 6h10 M0 7h10 M0 8h10 M0 9h10"/>
+              <path d="M2 2h1v1H2z M3 3h1v4H3z M4 4h1v1H4z M5 5h1v1H5z M4 6h3v1H4z M7 7h1v1H7z" fill="currentColor"/>
+            </g>
+            <text x="430" y="25">02 ARVO</text>
+          </g>
+          <g class="stack__vere" transform="translate(0 294)">
+            <use href="#slab"/>
+            <path d="M65 82 235 0 405 82 235 164Z" fill="url(#hatch)"/>
+            <text x="430" y="25">03 VERE</text>
+          </g>
+        </svg>
+        <p id="apps-description">Apps let people use their ships together.</p>
+        <p id="arvo-description">Arvo manages the state of your ship.</p>
+        <p id="vere-description">Vere runs Arvo on the host machine.</p>
+      </fieldset>
       <div class="hero__foot">
         <p>Security, reliability,<br>and the long term.</p>
       </div>

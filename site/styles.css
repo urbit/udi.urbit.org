@@ -79,6 +79,7 @@ footer {
 
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 33.5%;
   grid-template-rows: 1fr auto;
   padding-top: 1.25rem;
   padding-bottom: 1.5rem;
@@ -114,10 +115,73 @@ footer {
 }
 
 .hero__foot {
+  grid-column: 1 / -1;
   padding-top: 0.8rem;
 }
 
 .hero__foot p { margin: 0; text-transform: uppercase; font-size: 0.75rem; }
+
+.stack {
+  --accent: #bd3f1e;
+  position: relative;
+  align-self: center;
+  display: grid;
+  grid-template-columns: 1fr repeat(3, min(31%, 6.5rem)) 1fr;
+  row-gap: 0.7rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.9rem 0;
+  border: 0;
+  background: radial-gradient(#c8cbca 0.8px, transparent 1px) center / 0.9rem 0.9rem;
+  font-size: clamp(0.75rem, 1.05vw, 0.875rem);
+  text-align: center;
+}
+
+.stack__drawing {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: center;
+  width: min(100%, max(17rem, 100svh - 23rem));
+  font-size: clamp(16px, 25px - 0.6vw, 21px);
+  letter-spacing: 0;
+}
+
+.stack__drawing text { fill: currentColor; stroke: none; }
+.stack input { grid-area: 2 / 2 / 3 / 5; }
+.stack label {
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.stack label[for="apps"] { grid-column: 2; }
+.stack label[for="arvo"] { grid-column: 3; border-inline: 0; }
+.stack label[for="vere"] { grid-column: 4; }
+.stack label:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.stack input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 3px; z-index: 1; }
+.stack input:checked + label { background: var(--accent); color: white; }
+
+/* Overlap the captions so switching layers never moves the drawing. */
+.stack p {
+  grid-area: 3 / 1 / 4 / -1;
+  justify-self: center;
+  margin: 0;
+  padding-inline: 0.25rem;
+  background: var(--paper);
+  visibility: hidden;
+}
+
+#apps:checked ~ .stack__drawing .stack__apps,
+#arvo:checked ~ .stack__drawing .stack__arvo,
+#vere:checked ~ .stack__drawing .stack__vere { color: var(--accent); }
+
+#apps:checked ~ #apps-description,
+#arvo:checked ~ #arvo-description,
+#vere:checked ~ #vere-description { visibility: visible; }
+
 .section-nav { position: sticky; top: 0; z-index: 2; width: min(100%, var(--max)); min-height: var(--section-nav-height); margin-inline: auto; padding: 0.5rem var(--gutter); display: flex; align-items: center; justify-content: flex-end; border-block: 1px solid var(--ink); background: var(--paper); }
 .section-nav__links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 0.55rem; }
 .section-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; }
@@ -463,13 +527,26 @@ footer p:last-child { text-align: right; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) {
   a, summary { transition: color 180ms ease, background 180ms ease, padding 180ms ease, transform 120ms ease; }
+  .stack__drawing > g { transition: color 300ms ease; }
+}
+
+@media (max-width: 767px), (max-width: 960px) and (orientation: portrait) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; row-gap: 1rem; }
+  .stack { width: min(100%, 29rem); justify-self: center; padding-block: 0.5rem; }
+  .stack__drawing { width: min(100%, clamp(15rem, 100svh - 35rem, 24rem)); }
+}
+
+@media (max-width: 767px) and (max-height: 780px) {
+  .hero { padding-block: 1rem; row-gap: 0.75rem; }
+  .stack { row-gap: 0.5rem; padding-block: 0.25rem; }
+  .hero__foot { padding-top: 0; }
 }
 
 @media (max-width: 767px) {
   .home-page { --section-nav-height: 6.625rem; }
   .home-intro { min-height: calc(100svh - var(--section-nav-height)); }
   .site-nav { gap: 1rem; }
-  .wordmark { font-size: clamp(3rem, 12.8vw, 5.6rem); align-self: end; margin-bottom: 5rem; }
+  .wordmark { font-size: clamp(3rem, 12.8vw, 5.6rem); }
   .network__intro, .contribute__body { grid-template-columns: 1fr; }
   .section-nav { justify-content: flex-start; }
   .section-nav__links { display: grid; grid-template-columns: auto auto; column-gap: clamp(1.5rem, 8vw, 4rem); }
@@ -505,6 +582,8 @@ footer p:last-child { text-align: right; color: var(--muted); }
 
 @media print {
   .home-intro { min-height: auto; }
+  .hero { display: block; }
+  .stack { display: none; }
   .section-nav { position: static; }
   .wordmark { font-size: 7rem; margin-block: 4rem; }
   .section { break-inside: avoid; }
