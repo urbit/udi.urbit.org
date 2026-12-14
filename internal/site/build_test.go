@@ -74,6 +74,8 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 	}
 	for page, markers := range map[string][]string{
 		"index.html": {
+			`id="site-title" aria-label="Urbit Development Institute"`, "Explore the Urbit software stack",
+			`for="apps">01 Apps`, `for="arvo">02 Arvo`, `for="vere">03 Vere`,
 			`id="community-stats"`, `href="/methodology/"`, `href="https://network.urbit.org"`,
 			"Urbit OS hardening.", "submitted a full proposal", "Funding has not been awarded.",
 			`href="/reports/"`, `href="/contribute/"`,
