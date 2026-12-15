@@ -16,6 +16,7 @@ func TestBuildRendersDraftAndCopiesAssets(t *testing.T) {
 	write(t, filepath.Join(root, "site", "donate.html.tmpl"), `<p>Donate {{.FooterStatus}}</p>`)
 	write(t, filepath.Join(root, "site", "reports.html.tmpl"), `<p>Reports {{.FooterStatus}}</p>`)
 	write(t, filepath.Join(root, "site", "contribute.html.tmpl"), `<p>Contribute {{.FooterStatus}}</p>`)
+	write(t, filepath.Join(root, "site", "contribute", "verepool.html.tmpl"), `<p>Verepool {{.FooterStatus}}</p>`)
 	write(t, filepath.Join(root, "site", "styles.css"), `body{color:#3f3f3f}`)
 	output := filepath.Join(root, "dist")
 	if err := Build(root, output, metrics.DraftSnapshot()); err != nil {
@@ -94,8 +95,12 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 			"New reports will be added", `href="https://ustj.urbit.org"`,
 		},
 		"contribute/index.html": {
-			"We’re developing a guide", `id="how-to"`, `id="ai-inference"`, `id="community-projects"`,
+			`href="/contribute/verepool/"`, `id="how-to"`, `id="ai-inference"`, `id="community-projects"`,
 			`href="mailto:kenny@urbit.org?subject=`,
+		},
+		"contribute/verepool/index.html": {
+			`href="/contribute/"`, `href="./join.txt"`, `href="/agent-api.md"`,
+			`id="pool"`, `id="connect"`, `type="module" src="./pool.mjs"`,
 		},
 		"tax-planner/index.html": {`href="#financial">Donate</a>`, "<stripe-buy-button", `id="donationLink"`},
 	} {

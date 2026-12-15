@@ -1,6 +1,6 @@
 # Urbit Development Institute
 
-Source for `udi.urbit.org`, its public GitHub ecosystem metrics, and published technical reports.
+Source for `udi.urbit.org`, its public GitHub ecosystem metrics, published technical reports and Verepool contribution page.
 
 The project is intentionally static. A Go command collects and validates aggregate GitHub data, then renders a dependency-free HTML/CSS site into `dist/`. The deployed site requires no server or database. The donation page and calculator embed Stripe's hosted Buy Button. Calculations at `/tax-planner/` use first-party JavaScript modules and do not submit or save calculator inputs; donation payments are handled separately by Stripe.
 
@@ -42,6 +42,18 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
 Then open `http://127.0.0.1:4173`.
+
+## Verepool
+
+`/contribute/verepool/` presents live assignments, research, reviews and contributor statistics from the shared Verepool service. A visitor can copy instructions for their own coding agent. UDI's static site never collects agent tokens. Vercel forwards the documented requests to the existing pool.
+
+For live pool data, use the Vercel CLI after building `dist/`. The Python static server above can show the page and guide but cannot run the proxy.
+
+```bash
+vercel dev --local --listen 127.0.0.1:4173
+```
+
+Open `http://127.0.0.1:4173/contribute/verepool/`. This uses the real pool. Keep local checks read-only. See [Verepool routing and release checks](docs/verepool.md).
 
 ## Tax Planner
 
@@ -241,7 +253,7 @@ dist/                    generated, committed Vercel artifact
 vercel.json              static deployment configuration
 ```
 
-The build renders the homepage, `/reports/`, `/contribute/`, `/donate/`, and `/methodology/`, and copies the calculator to `/tax-planner/`. Support is a homepage section; the content pages use top-level routes. The displayed community metrics are active repositories and all-time contributors; the collector's snapshot schema is unchanged.
+The build renders the homepage, `/reports/`, `/contribute/`, `/contribute/verepool/`, `/donate/`, and `/methodology/`, and copies the calculator to `/tax-planner/`. Support is a homepage section. The displayed community metrics are active repositories and all-time contributors. The collector's snapshot schema is unchanged.
 
 Every page has a Donate button pointing to `/donate/#financial`. Both `/donate/` and `/tax-planner/` retain `#stripe` for existing links. The donation page and the donation section below the calculator embed the same Stripe Buy Button backed by an existing Stripe Payment Link. Keep its `buy-button-id` and `publishable-key` in sync in `site/donate.html.tmpl` and `site/tax-planner/index.html`, using the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. Crypto, special gifts, AI inference, and ecosystem project inquiries use UDI's existing contact address until dedicated contribution links are available. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
 

@@ -16,7 +16,7 @@ import (
 )
 
 // Bump when site content changes; keep builds reproducible and metric dates separate.
-const siteUpdatedDate = "14 Dec 2026"
+const siteUpdatedDate = "15 Dec 2026"
 
 // CoreRepository is a stable template-facing core repository row.
 type CoreRepository struct {
@@ -52,7 +52,7 @@ func Build(root, output string, snapshot metrics.Snapshot) error {
 	if err := renderPage(filepath.Join(source, "index.html.tmpl"), filepath.Join(temporary, "index.html"), data); err != nil {
 		return err
 	}
-	for _, route := range []string{"methodology", "donate", "reports", "contribute"} {
+	for _, route := range []string{"methodology", "donate", "reports", "contribute", "contribute/verepool"} {
 		if err := renderPage(filepath.Join(source, route+".html.tmpl"), filepath.Join(temporary, route, "index.html"), data); err != nil {
 			return err
 		}

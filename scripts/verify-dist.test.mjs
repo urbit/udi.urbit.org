@@ -7,6 +7,10 @@ import test from "node:test";
 import { verifyDist } from "./verify-dist.mjs";
 
 const STATIC_FILES = new Map([
+  ["contribute/verepool/board.mjs", "export const phases = {};"],
+  ["contribute/verepool/join.txt", "Verepool / Urbit Development Institute"],
+  ["contribute/verepool/pool.css", ".pool-page { color: inherit; }"],
+  ["contribute/verepool/pool.mjs", 'import { phases } from "./board.mjs";'],
   ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/#financial">Donate</a><section id="financial"><stripe-buy-button></stripe-buy-button></section><script src="https://js.stripe.com/v3/buy-button.js"></script><script type="module" src="./planner.mjs"></script>'],
   ["tax-planner/planner.css", ".planner-page { color: var(--ink); }"],
   ["tax-planner/model.mjs", 'export const defaults = {};'],
@@ -63,7 +67,12 @@ async function fixture(t) {
 <h1>Azimuth security audit</h1><a href="https://ustj.urbit.org">Journal</a>
 `);
   await write(root, "dist/contribute/index.html", `<!doctype html>
+<a href="/contribute/verepool/">Verepool</a>
 <section id="how-to"></section><section id="ai-inference"></section><section id="ecosystem-projects"></section><a href="mailto:kenny@urbit.org">Contact</a>
+`);
+  await write(root, "dist/contribute/verepool/index.html", `<!doctype html>
+<link rel="stylesheet" href="./pool.css"><script type="module" src="./pool.mjs"></script>
+<section id="pool"></section><section id="connect"><a href="./join.txt">Join</a><a href="/agent-api.md">API</a></section>
 `);
   return root;
 }
@@ -72,7 +81,7 @@ test("verifyDist accepts a complete synchronized artifact", async (t) => {
   const root = await fixture(t);
   const result = await verifyDist(root);
   assert.deepEqual(result, {
-    files: 21,
+    files: 26,
     generatedAt: "2026-08-13T17:43:22Z",
     status: "complete",
   });

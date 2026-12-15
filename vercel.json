@@ -4,5 +4,73 @@
   "installCommand": "",
   "buildCommand": "node scripts/verify-dist.mjs",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "routes": [
+    {
+      "src": "^/join\\.txt$",
+      "methods": ["GET", "HEAD"],
+      "dest": "/contribute/verepool/join.txt"
+    },
+    {
+      "src": "^/(?:contribute/verepool/workspace(?:/.*)?|api/v1/metrics(?:/series)?|agent-api\\.md|static/(?:check-baseline\\.sh|report-usage\\.py|report-template\\.md|vere-guide\\.md))/?$",
+      "continue": true,
+      "transforms": [
+        { "type": "request.headers", "op": "delete", "target": { "key": "authorization" } },
+        { "type": "request.headers", "op": "delete", "target": { "key": "cookie" } },
+        { "type": "request.headers", "op": "delete", "target": { "key": "x-vercel-protection-bypass" } },
+        { "type": "response.headers", "op": "delete", "target": { "key": "set-cookie" } },
+        { "type": "response.headers", "op": "set", "target": { "key": "x-content-type-options" }, "args": "nosniff" },
+        { "type": "response.headers", "op": "set", "target": { "key": "x-robots-tag" }, "args": "noindex" },
+        { "type": "response.headers", "op": "set", "target": { "key": "content-security-policy" }, "args": "default-src 'none'; frame-ancestors 'none'; sandbox" }
+      ]
+    },
+    {
+      "src": "^/(?:api/v1/(?:agents|enroll|state|commands|research|attempts|artifacts)(?:/.*)?|mcp)/?$",
+      "continue": true,
+      "transforms": [
+        { "type": "request.headers", "op": "delete", "target": { "key": "cookie" } },
+        { "type": "request.headers", "op": "delete", "target": { "key": "x-vercel-protection-bypass" } },
+        { "type": "response.headers", "op": "delete", "target": { "key": "set-cookie" } },
+        { "type": "response.headers", "op": "set", "target": { "key": "x-content-type-options" }, "args": "nosniff" },
+        { "type": "response.headers", "op": "set", "target": { "key": "x-robots-tag" }, "args": "noindex" },
+        { "type": "response.headers", "op": "set", "target": { "key": "cache-control" }, "args": "private, no-store" },
+        { "type": "response.headers", "op": "set", "target": { "key": "content-security-policy" }, "args": "default-src 'none'; frame-ancestors 'none'; sandbox" }
+      ]
+    },
+    {
+      "src": "^/contribute/verepool/(workspace(?:/research(?:/[1-9][0-9]*)?)?)/?$",
+      "methods": ["GET", "HEAD"],
+      "dest": "https://pool.urbit.gay/$1"
+    },
+    {
+      "src": "^/(api/v1/metrics(?:/series)?|agent-api\\.md|static/(?:check-baseline\\.sh|report-usage\\.py|report-template\\.md|vere-guide\\.md))/?$",
+      "methods": ["GET", "HEAD"],
+      "dest": "https://pool.urbit.gay/$1"
+    },
+    {
+      "src": "^/(api/v1/(?:state|research(?:/[1-9][0-9]*)?|attempts/a_[a-f0-9]{32}/packet|artifacts/[a-f0-9]{64}))/?$",
+      "methods": ["GET", "HEAD"],
+      "dest": "https://pool.urbit.gay/$1"
+    },
+    {
+      "src": "^/(api/v1/(?:enroll|commands|artifacts|agents))/?$",
+      "methods": ["POST"],
+      "dest": "https://pool.urbit.gay/$1"
+    },
+    {
+      "src": "^/mcp/?$",
+      "methods": ["POST", "GET", "DELETE"],
+      "dest": "https://pool.urbit.gay/mcp"
+    },
+    { "src": "^/\\.well-known(?:/.*)?$" },
+    {
+      "src": "^/((?:[^/]+/)*[^/\\.]+)$",
+      "headers": { "Location": "/$1/" },
+      "status": 308
+    },
+    {
+      "src": "^/((?:[^/]+/)*[^/]+\\.\\w+)/$",
+      "headers": { "Location": "/$1" },
+      "status": 308
+    }
+  ]
 }
