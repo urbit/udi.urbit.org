@@ -14,13 +14,31 @@
 <body class="method-page planner-page">
 <a class="skip-link" href="#assumptions">Skip to calculator</a>
 <div class="shell">
-<header class="method-header">
-  <a class="method-header__brand" href="/">Urbit Development Institute</a>
+<header class="method-header" id="top">
+  <a class="method-header__brand" href="/">
+    <picture>
+      <source media="(max-width: 767px)" srcset="/assets/udi.svg">
+      <img src="/assets/udi-lockup.svg" alt="Urbit Development Institute" width="148" height="48">
+    </picture>
+  </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/reports/">Reports</a><a href="/contribute/">Contribute</a>
-      <a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a>
+      <a class="donate-button" href="/donate/#financial">Donate <span aria-hidden="true">↗</span></a>
     </nav>
 </header>
+<details class="section-menu">
+  <summary><span class="visually-hidden">Page sections</span></summary>
+  <nav aria-label="On this page">
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a href="#assumptions">Tax picture</a>
+    <a href="#investment">Investment</a>
+    <a href="#giving">Giving</a>
+    <a href="#results">Estimated results</a>
+    <a href="#financial">Donate</a>
+    <a href="#estimate-guide">How the estimate works</a>
+  </nav>
+</details>
+<script defer src="/sections.js"></script>
 <main class="method-main planner-main">
   <div class="method-hero planner-hero">
     <p class="method-kicker">2026 / U.S. federal taxes</p>
@@ -53,7 +71,7 @@
 <div class="cols"><div class="field"><label class="label" for="carryST">Existing short-term loss carry</label><div class="money"><input class="input" id="carryST" min="0" step="0.01" type="number" value="0"/></div></div><div class="field"><label class="label" for="carryLT">Existing long-term loss carry</label><div class="money"><input class="input" id="carryLT" min="0" step="0.01" type="number" value="0"/></div></div></div>
 <p class="help">Include all investment capital gains/losses elsewhere in the tax year, not just the contemplated sale.</p>
 </div></div></details></section>
-<section class="section">
+<section class="section" id="investment">
 <h2 class="section-header"><span class="step">02</span> An investment you might sell</h2>
 <div class="cols"><div class="field"><label class="label" for="basis">Adjusted cost basis</label><div class="money"><input class="input" id="basis" min="0" step="0.01" type="number" value="21000"/></div></div><div class="field"><label class="label" for="price">Expected sale price</label><div class="money"><input class="input" id="price" min="0" step="0.01" type="number" value="1000"/></div></div></div>
 
@@ -61,7 +79,7 @@
 <div class="mini-fact"><span>Cash left after sale expenses</span><strong id="saleNet">—</strong></div>
 <p class="help">Assumes a genuine recognized sale of an investment capital asset. Some sales and assets have special restrictions.</p>
 </section>
-<section class="section">
+<section class="section" id="giving">
 <h2 class="section-header"><span class="step">03</span> How much would you give?</h2>
 <div class="field"><label class="label" for="donate">Cash donation from the sale</label><div class="money"><input class="input" id="donate" min="0" step="0.01" type="number" value="980"/></div>
 <div class="gift-shortcuts"><button aria-pressed="false" class="mini" id="noGift" type="button">None</button><button aria-pressed="false" class="mini" id="halfProceeds" type="button">50% of proceeds</button><button aria-pressed="true" class="mini selected" id="allProceeds" type="button">100% of proceeds</button></div>
@@ -72,7 +90,7 @@
 
 <div class="form-actions"><button class="reset" id="reset" type="button">Reset example</button><span class="privacy">Calculator inputs aren’t saved or submitted</span></div>
 </aside>
-<section class="results" aria-label="Estimated results"><noscript><p class="notice">Enable JavaScript to use this calculator. You can still <a href="/donate/">visit the UDI donation page</a>.</p></noscript>
+<section id="results" class="results" aria-label="Estimated results"><noscript><p class="notice">Enable JavaScript to use this calculator. You can still <a href="/donate/">visit the UDI donation page</a>.</p></noscript>
 <div class="notice" hidden="" id="warning" role="status" aria-live="polite"></div>
 <section aria-live="polite" class="panel focus-panel" data-estimate>
 <p class="eyebrow-dark">Extra tax savings from the gift</p>
@@ -115,7 +133,8 @@
 </section></div></details></section>
 
 
-<section class="panel donor" id="stripe" aria-labelledby="donor-title">
+<section class="panel donor" id="financial" aria-labelledby="donor-title">
+<span id="stripe" class="anchor-alias" aria-hidden="true"></span>
 <h3 id="donor-title">Support the Urbit Development Institute</h3>
 <p>Choose an amount below to donate through Stripe. Your calculator inputs do not set the payment amount. Keep appropriate receipts and confirm the deduction available to you.</p>
 <stripe-buy-button
@@ -126,7 +145,7 @@
 <noscript><p>Card donations require JavaScript. You can also email <a href="mailto:donations@urbit.org">donations@urbit.org</a>.</p></noscript>
 <p><a href="/donate/" id="donationLink">More donation details <span aria-hidden="true">↗</span></a></p>
 </section>
-<section class="panel info"><h2>How this estimate works</h2>
+<section class="panel info" id="estimate-guide"><h2>How this estimate works</h2>
 <details><summary>Why is the donation's benefit calculated separately?</summary><p>Harvesting a qualifying capital loss may reduce tax on capital gains and, within limits, ordinary income. A qualifying cash gift may also generate a separate deduction. We compare <strong>sell only</strong> with <strong>sell + gift</strong> to isolate the additional deduction-related tax benefit. This does not mean donating increases the amount of cash the donor retains.</p></details>
 <details><summary>Standard deduction vs. itemizing in 2026</summary><p>The selected choice controls 2026. Future forecast years automatically choose the lower modeled tax outcome. Non-itemizers may deduct up to $1,000 in qualifying cash contributions ($2,000 married filing jointly) in addition to the standard deduction, subject to IRS conditions. Itemizers face a 0.5%-of-AGI floor, general cash gift ceiling of 60% of AGI, and potential high-income itemized deduction limitations. A taxpayer can have a larger theoretical itemized deduction but still be better off using the standard deduction.</p></details>
 <details><summary>What are the multi-year rules?</summary><p>Net capital losses can offset capital gains and up to $3,000 of ordinary income annually ($1,500 married filing separately). Remaining short- and long-term losses carry into future years. Excess cash gifts exceeding the assumed annual ceiling are modeled with a simplified five-year carryforward. Standard-deduction years still use the annual carryover capacity and preserve the excess. Losses that are not absorbed because taxable income is too low remain available in later years. Some carryover and coordination details are omitted, including special treatment for amounts below the 2026 charitable floor.</p></details>

@@ -13,7 +13,7 @@
 
 .planner-hero { max-width: 62rem; padding-block: clamp(4rem, 7vw, 7rem); }
 .planner-hero .method-kicker { margin-bottom: clamp(2.5rem, 4vw, 4rem); }
-.planner-hero .method-lede { max-width: 40ch; margin-top: clamp(2.5rem, 4vw, 4rem); }
+.planner-hero .method-lede { margin-top: clamp(2.5rem, 4vw, 4rem); }
 .planner-meta {
   display: flex;
   justify-content: space-between;

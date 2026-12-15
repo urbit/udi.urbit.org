@@ -12,14 +12,30 @@
 <body class="method-page">
   <a class="skip-link" href="#methodology-content">Skip to methodology</a>
 
-  <header class="method-header">
-    <a class="method-header__brand" href="/">Urbit Development Institute</a>
+  <header class="method-header" id="top">
+    <a class="method-header__brand" href="/">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/assets/udi.svg">
+        <img src="/assets/udi-lockup.svg" alt="Urbit Development Institute" width="148" height="48">
+      </picture>
+    </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/reports/">Reports</a><a href="/contribute/">Contribute</a>
-      <a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a>
+      <a class="donate-button" href="/donate/#financial">Donate <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
+  <details class="section-menu">
+    <summary><span class="visually-hidden">Page sections</span></summary>
+    <nav aria-label="On this page">
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#definitions">Definitions</a>
+      <a href="#coverage">Repository coverage</a>
+      <a href="#collection">Data collection</a>
+      <a href="#limits">Limitations</a>
+    </nav>
+  </details>
+  <script defer src="/sections.js"></script>
   <main class="method-main methodology-main" id="methodology-content">
     <div class="methodology-hero">
       <a class="methodology-back" href="/#community-stats"><span aria-hidden="true">←</span> Community stats</a>
@@ -32,7 +48,7 @@
       </dl>
     </div>
 
-    <section class="methodology-section" aria-labelledby="definitions-title">
+    <section class="methodology-section" id="definitions" aria-labelledby="definitions-title">
       <h2 id="definitions-title">What the numbers mean</h2>
       <div class="metric-definitions">
         <article>
@@ -47,9 +63,9 @@
       <p class="methodology-note">The ecosystem total counts each GitHub account once. Core repository counts are separate breakdowns: an account can appear in both, so those rows should not be added together.</p>
     </section>
 
-    <section class="methodology-section" aria-labelledby="coverage-title">
-      <h2 id="coverage-title">Which repositories are included</h2>
+    <section class="methodology-section" id="coverage" aria-labelledby="coverage-title">
       <div class="methodology-copy">
+        <h2 id="coverage-title">Which repositories are included</h2>
         <p>We discover repositories through Urbit-related organizations, a global GitHub search for Hoon, and reviewed inclusion and exclusion rules.</p>
         <ul>
           <li>Repositories must be public, not forks, and neither archived nor disabled.</li>
@@ -59,17 +75,17 @@
       </div>
     </section>
 
-    <section class="methodology-section" aria-labelledby="collection-title">
-      <h2 id="collection-title">How data is collected</h2>
+    <section class="methodology-section" id="collection" aria-labelledby="collection-title">
       <div class="methodology-copy">
+        <h2 id="collection-title">How data is collected</h2>
         <p>GitHub’s numeric user IDs let us count an account once across repositories. Only aggregate counts are published; contributor IDs, logins, names, email addresses, and email hashes are not included in the public dataset.</p>
         <p>We publish a new snapshot only after every required request and page of results completes, both core repositories are present, and validation passes. If collection fails, the last complete snapshot stays online. Missing data is shown as a dash, never a measured zero.</p>
       </div>
     </section>
 
-    <section class="methodology-section" aria-labelledby="limits-title">
-      <h2 id="limits-title">What the numbers miss</h2>
+    <section class="methodology-section" id="limits" aria-labelledby="limits-title">
       <div class="methodology-copy">
+        <h2 id="limits-title">What the numbers miss</h2>
         <ul>
           <li>Mixed-language repositories outside the configured organizations may be missed if GitHub does not classify them as Hoon.</li>
           <li>Anonymous or unlinked commit authors are excluded. GitHub’s contributor records can also lag or omit accounts it cannot identify.</li>

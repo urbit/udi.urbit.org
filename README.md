@@ -243,7 +243,7 @@ vercel.json              static deployment configuration
 
 The build renders the homepage, `/reports/`, `/contribute/`, `/donate/`, and `/methodology/`, and copies the calculator to `/tax-planner/`. Support is a homepage section; the content pages use top-level routes. The displayed community metrics are active repositories and all-time contributors; the collector's snapshot schema is unchanged.
 
-Every page has a Donate button pointing to `/donate/#stripe`. The donation page and the donation section below the calculator embed the same Stripe Buy Button backed by an existing Stripe Payment Link. Keep its `buy-button-id` and `publishable-key` in sync in `site/donate.html.tmpl` and `site/tax-planner/index.html`, using the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. Crypto, special gifts, AI inference, and community project inquiries use UDI's existing contact address until dedicated contribution links are available. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
+Every page has a Donate button pointing to `/donate/#financial`. Both `/donate/` and `/tax-planner/` retain `#stripe` for existing links. The donation page and the donation section below the calculator embed the same Stripe Buy Button backed by an existing Stripe Payment Link. Keep its `buy-button-id` and `publishable-key` in sync in `site/donate.html.tmpl` and `site/tax-planner/index.html`, using the Stripe Dashboard (Payment Links → the donation link → Buy button). The publishable key is public by design; never place a secret key in the site. Crypto, special gifts, AI inference, and ecosystem project inquiries use UDI's existing contact address until dedicated contribution links are available. The detailed Markdown methodology remains the operator-facing specification for auditing collector behavior.
 
 ## Vercel Deployment
 
@@ -260,6 +260,8 @@ Pull requests receive preview deployments through Vercel's Git integration. A me
 
 Local CLI uploads are protected by `.vercelignore`, which excludes `.env`, lock files, local Vercel state, and interrupted-build directories. Never add `GITHUB_TOKEN` to Vercel; deployment does not use it.
 
-## Font
+## Brand assets and font
+
+The Whisper header uses `site/assets/udi-lockup.svg` on desktop and `site/assets/udi.svg` on screens up to 767 pixels wide. The separate mark and wordmark are in `site/assets/udi-mark.svg` and `site/assets/udi-wordmark.svg`. The small-size artwork in `site/favicon.svg` has a wider return stroke to keep the loop visible in browser tabs.
 
 The site uses the same Space Mono font asset as `urbit.org`. Space Mono is distributed under the SIL Open Font License 1.1, included at `site/assets/fonts/OFL.txt`.
