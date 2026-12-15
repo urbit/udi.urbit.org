@@ -15,6 +15,10 @@ const STATIC_COPIES = new Map([
   ["site/assets/fonts/SpaceMono-Regular.ttf", "dist/assets/fonts/SpaceMono-Regular.ttf"],
   ["site/assets/fonts/OFL.txt", "dist/assets/fonts/OFL.txt"],
   ["data/latest.json", "dist/data/latest.json"],
+  ["site/contribute/verepool/board.mjs", "dist/contribute/verepool/board.mjs"],
+  ["site/contribute/verepool/join.txt", "dist/contribute/verepool/join.txt"],
+  ["site/contribute/verepool/pool.css", "dist/contribute/verepool/pool.css"],
+  ["site/contribute/verepool/pool.mjs", "dist/contribute/verepool/pool.mjs"],
   ["site/tax-planner/index.html", "dist/tax-planner/index.html"],
   ["site/tax-planner/planner.css", "dist/tax-planner/planner.css"],
   ["site/tax-planner/model.mjs", "dist/tax-planner/model.mjs"],
@@ -29,6 +33,11 @@ const EXPECTED_DIST_FILES = [
   "assets/udi-wordmark.svg",
   "assets/udi.svg",
   "contribute/index.html",
+  "contribute/verepool/board.mjs",
+  "contribute/verepool/index.html",
+  "contribute/verepool/join.txt",
+  "contribute/verepool/pool.css",
+  "contribute/verepool/pool.mjs",
   "data/latest.json",
   "donate/index.html",
   "favicon.svg",
@@ -78,10 +87,15 @@ const PAGE_MARKERS = new Map([
     'href="https://ustj.urbit.org"',
   ]],
   ["dist/contribute/index.html", [
+    'href="/contribute/verepool/"',
     'id="how-to"',
     'id="ai-inference"',
     'id="ecosystem-projects"',
     "mailto:kenny@urbit.org",
+  ]],
+  ["dist/contribute/verepool/index.html", [
+    'id="pool"', 'id="connect"', 'href="./join.txt"', 'href="/agent-api.md"',
+    'type="module" src="./pool.mjs"', 'href="./pool.css"',
   ]],
 ]);
 

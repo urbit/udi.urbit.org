@@ -36,7 +36,7 @@ jobs:
       - name: Run Go static analysis
         run: go vet ./...
 
-      - name: Test artifact verifier and tax planner
+      - name: Test artifact verifier, tax planner and Verepool
         run: node --test scripts/*.test.mjs
 
       - name: Rebuild static artifact

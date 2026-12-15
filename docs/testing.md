@@ -20,7 +20,7 @@ node scripts/verify-dist.mjs
 git diff --exit-code -- dist
 ```
 
-Run the dependency-free Node artifact and calculator regression tests:
+Run the dependency-free Node artifact, calculator and Verepool regression tests:
 
 ```bash
 node --test scripts/*.test.mjs
@@ -37,3 +37,5 @@ The artifact verifier checks the exact public file manifest, copied-asset parity
 Environment-loader tests verify quoted values, optional `export` syntax, shell-variable precedence, and malformed-line errors without reading a real `.env` file.
 
 Calculator coverage and browser release checks are documented in [tax-planner.md](tax-planner.md).
+
+The Verepool tests cover public data, review status, counting, prompt safety, resource paths and the Vercel route allowlist. They use local fixtures. See [verepool.md](verepool.md) for read-only integration checks.

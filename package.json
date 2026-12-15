@@ -1,0 +1,8 @@
+{
+  "name": "udi-urbit-org",
+  "private": true,
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs",
+    "verify": "node scripts/verify-dist.mjs"
+  }
+}
