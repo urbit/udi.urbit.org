@@ -48,18 +48,13 @@
             <path id="tile-row" d="M0 0h2.26v2.26H0z M2.5 0h2.26v2.26H2.5z M5 0h2.26v2.26H5z M7.5 0h2.26v2.26H7.5z"/>
           </defs>
           <path d="M13 20h10m-5 -5v10 M506 20h10m-5 -5v10 M13 482h10m-5 -5v10 M506 482h10m-5 -5v10"/>
-          <path d="M65 82V425 M235 15V497 M405 82V425" stroke-dasharray="4 4" opacity=".6"/>
+          <path d="M65 82V425 M235 7V503 M405 82V425" stroke-dasharray="4 4" opacity=".6"/>
           <path d="M26 68V254 M26 287V427 M20 68h12 M20 427h12"/>
           <text x="19" y="275" font-size="13">A</text>
-          <g class="stack__apps" transform="translate(0 38)">
+          <g class="stack__vere" transform="translate(0 318)">
             <use href="#slab"/>
-            <g transform="matrix(17 8.2 -17 8.2 235 0)" stroke-width=".065">
-              <use href="#tile-row"/>
-              <use href="#tile-row" y="2.5"/>
-              <use href="#tile-row" y="5"/>
-              <use href="#tile-row" y="7.5"/>
-            </g>
-            <text x="430" y="25">01 APPS</text>
+            <path d="M65 82 235 0 405 82 235 164Z" fill="url(#hatch)"/>
+            <text x="430" y="25">03 VERE</text>
           </g>
           <g class="stack__arvo" transform="translate(0 166)">
             <use href="#slab"/>
@@ -70,10 +65,15 @@
             </g>
             <text x="430" y="25">02 ARVO</text>
           </g>
-          <g class="stack__vere" transform="translate(0 294)">
+          <g class="stack__apps" transform="translate(0 14)">
             <use href="#slab"/>
-            <path d="M65 82 235 0 405 82 235 164Z" fill="url(#hatch)"/>
-            <text x="430" y="25">03 VERE</text>
+            <g transform="matrix(17 8.2 -17 8.2 235 0)" stroke-width=".065">
+              <use href="#tile-row"/>
+              <use href="#tile-row" y="2.5"/>
+              <use href="#tile-row" y="5"/>
+              <use href="#tile-row" y="7.5"/>
+            </g>
+            <text x="430" y="25">01 APPS</text>
           </g>
         </svg>
         <p id="apps-description">Apps let people use their ships together.</p>
