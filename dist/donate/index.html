@@ -13,22 +13,39 @@
 </head>
 <body class="method-page donate-page">
   <a class="skip-link" href="#donate-content">Skip to donate</a>
-  <header class="method-header">
-    <a class="method-header__brand" href="/">Urbit Development Institute</a>
+  <header class="method-header" id="top">
+    <a class="method-header__brand" href="/">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/assets/udi.svg">
+        <img src="/assets/udi-lockup.svg" alt="Urbit Development Institute" width="148" height="48">
+      </picture>
+    </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/reports/">Reports</a><a href="/contribute/">Contribute</a>
-      <a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a>
+      <a class="donate-button" href="/donate/#financial">Donate <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  <details class="section-menu">
+    <summary><span class="visually-hidden">Page sections</span></summary>
+    <nav aria-label="On this page">
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#financial">Financial</a>
+      <a href="#tax-planning">Tax-loss harvesting</a>
+      <a href="#crypto">Crypto</a>
+      <a href="#special-gifts">Special gifts</a>
+    </nav>
+  </details>
+  <script defer src="/sections.js"></script>
   <main class="method-main" id="donate-content">
     <div class="method-hero">
       <p class="method-kicker">Support / Donate</p>
       <h1>Donate to Urbit.</h1>
       <p class="method-lede">Support the security, reliability, and long-term development of the Urbit stack.</p>
-      <nav class="page-jumps" aria-label="Donation options"><a href="#stripe">Stripe</a><a href="#tax-planning">Tax-loss harvesting</a><a href="#crypto">Crypto</a><a href="#special-gifts">Special gifts</a></nav>
+      <nav class="page-jumps" aria-label="Donation options"><a href="#financial">Financial</a><a href="#tax-planning">Tax-loss harvesting</a><a href="#crypto">Crypto</a><a href="#special-gifts">Special gifts</a></nav>
     </div>
-    <section class="method-section" id="stripe" aria-labelledby="financial-title">
-      <div class="method-section__label"><span>01</span><span>Stripe</span></div>
+    <span id="stripe" class="anchor-alias" aria-hidden="true"></span>
+    <section class="method-section" id="financial" aria-labelledby="financial-title">
+      <div class="method-section__label"><span>01</span><span>Financial</span></div>
       <div class="donate-cta">
         <h2 id="financial-title">Support Urbit financially.</h2>
         <p>Choose an amount in the Stripe form below to continue to payment.</p>

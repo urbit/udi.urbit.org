@@ -12,13 +12,29 @@
 </head>
 <body class="method-page reports-page">
   <a class="skip-link" href="#reports-content">Skip to reports</a>
-  <header class="method-header">
-    <a class="method-header__brand" href="/">Urbit Development Institute</a>
+  <header class="method-header" id="top">
+    <a class="method-header__brand" href="/">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/assets/udi.svg">
+        <img src="/assets/udi-lockup.svg" alt="Urbit Development Institute" width="148" height="48">
+      </picture>
+    </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/reports/">Reports</a><a href="/contribute/">Contribute</a>
-      <a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a>
+      <a class="donate-button" href="/donate/#financial">Donate <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  <details class="section-menu">
+    <summary><span class="visually-hidden">Page sections</span></summary>
+    <nav aria-label="On this page">
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#reports">Reports</a>
+      <a href="#technical-resources">Technical resources</a>
+      <a href="#journal">Technical Journal</a>
+      <a href="#uips">Urbit Improvement Proposals</a>
+    </nav>
+  </details>
+  <script defer src="/sections.js"></script>
   <main class="method-main" id="reports-content">
     <div class="method-hero">
       <p class="method-kicker">Reports / Research</p>

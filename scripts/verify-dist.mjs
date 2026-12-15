@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 
 const STATIC_COPIES = new Map([
   ["site/styles.css", "dist/styles.css"],
+  ["site/assets/udi-lockup.svg", "dist/assets/udi-lockup.svg"],
+  ["site/assets/udi-mark.svg", "dist/assets/udi-mark.svg"],
+  ["site/assets/udi-wordmark.svg", "dist/assets/udi-wordmark.svg"],
+  ["site/assets/udi.svg", "dist/assets/udi.svg"],
+  ["site/sections.js", "dist/sections.js"],
   ["site/favicon.svg", "dist/favicon.svg"],
   ["site/robots.txt", "dist/robots.txt"],
   ["site/sitemap.xml", "dist/sitemap.xml"],
@@ -19,6 +24,10 @@ const STATIC_COPIES = new Map([
 const EXPECTED_DIST_FILES = [
   "assets/fonts/OFL.txt",
   "assets/fonts/SpaceMono-Regular.ttf",
+  "assets/udi-lockup.svg",
+  "assets/udi-mark.svg",
+  "assets/udi-wordmark.svg",
+  "assets/udi.svg",
   "contribute/index.html",
   "data/latest.json",
   "donate/index.html",
@@ -27,6 +36,7 @@ const EXPECTED_DIST_FILES = [
   "methodology/index.html",
   "reports/index.html",
   "robots.txt",
+  "sections.js",
   "sitemap.xml",
   "styles.css",
   "tax-planner/index.html",
@@ -38,8 +48,8 @@ const EXPECTED_DIST_FILES = [
 const PAGE_MARKERS = new Map([
   ["dist/tax-planner/index.html", [
     'id="st2026"', 'id="lt2026"', 'id="donationLink"',
-    'href="/donate/#stripe"', 'type="module" src="./planner.mjs"',
-    'id="stripe"', '<stripe-buy-button', 'src="https://js.stripe.com/v3/buy-button.js"',
+    'href="/donate/#financial"', 'type="module" src="./planner.mjs"',
+    'id="financial"', '<stripe-buy-button', 'src="https://js.stripe.com/v3/buy-button.js"',
   ]],
   ["dist/index.html", [
     "Urbit Development Institute",
@@ -60,7 +70,7 @@ const PAGE_MARKERS = new Map([
     "mailto:kenny@urbit.org",
     "Support Urbit financially.",
     "<stripe-buy-button",
-    'id="stripe"',
+    'id="financial"',
     'href="/tax-planner/"',
   ]],
   ["dist/reports/index.html", [
@@ -70,7 +80,7 @@ const PAGE_MARKERS = new Map([
   ["dist/contribute/index.html", [
     'id="how-to"',
     'id="ai-inference"',
-    'id="community-projects"',
+    'id="ecosystem-projects"',
     "mailto:kenny@urbit.org",
   ]],
 ]);

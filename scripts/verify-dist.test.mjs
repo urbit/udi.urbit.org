@@ -7,11 +7,16 @@ import test from "node:test";
 import { verifyDist } from "./verify-dist.mjs";
 
 const STATIC_FILES = new Map([
-  ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/#stripe">Donate</a><section id="stripe"><stripe-buy-button></stripe-buy-button></section><script src="https://js.stripe.com/v3/buy-button.js"></script><script type="module" src="./planner.mjs"></script>'],
+  ["tax-planner/index.html", '<input id="st2026"><input id="lt2026"><a id="donationLink" href="/donate/#financial">Donate</a><section id="financial"><stripe-buy-button></stripe-buy-button></section><script src="https://js.stripe.com/v3/buy-button.js"></script><script type="module" src="./planner.mjs"></script>'],
   ["tax-planner/planner.css", ".planner-page { color: var(--ink); }"],
   ["tax-planner/model.mjs", 'export const defaults = {};'],
   ["tax-planner/planner.mjs", 'import { defaults } from "./model.mjs";'],
   ["styles.css", "body { color: #3f3f3f; }\n"],
+  ["assets/udi-lockup.svg", "<svg></svg>\n"],
+  ["assets/udi-mark.svg", "<svg></svg>\n"],
+  ["assets/udi-wordmark.svg", "<svg></svg>\n"],
+  ["assets/udi.svg", "<svg></svg>\n"],
+  ["sections.js", "// Mobile section navigation\n"],
   ["favicon.svg", "<svg></svg>\n"],
   ["robots.txt", "User-agent: *\nAllow: /\n"],
   ["sitemap.xml", "<urlset></urlset>\n"],
@@ -52,13 +57,13 @@ async function fixture(t) {
 `);
   await write(root, "dist/donate/index.html", `<!doctype html>
 <h2>Contributing non-cash donations?</h2><a href="mailto:kenny@urbit.org">Contact us</a>
-<h2 id="stripe">Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button><a href="/tax-planner/">Planner</a>
+<h2 id="financial">Support Urbit financially.</h2><stripe-buy-button></stripe-buy-button><a href="/tax-planner/">Planner</a>
 `);
   await write(root, "dist/reports/index.html", `<!doctype html>
 <h1>Azimuth security audit</h1><a href="https://ustj.urbit.org">Journal</a>
 `);
   await write(root, "dist/contribute/index.html", `<!doctype html>
-<section id="how-to"></section><section id="ai-inference"></section><section id="community-projects"></section><a href="mailto:kenny@urbit.org">Contact</a>
+<section id="how-to"></section><section id="ai-inference"></section><section id="ecosystem-projects"></section><a href="mailto:kenny@urbit.org">Contact</a>
 `);
   return root;
 }
@@ -67,7 +72,7 @@ test("verifyDist accepts a complete synchronized artifact", async (t) => {
   const root = await fixture(t);
   const result = await verifyDist(root);
   assert.deepEqual(result, {
-    files: 16,
+    files: 21,
     generatedAt: "2026-08-13T17:43:22Z",
     status: "complete",
   });

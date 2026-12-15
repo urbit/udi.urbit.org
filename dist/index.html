@@ -13,11 +13,16 @@
 <body class="home-page">
   <a class="skip-link" href="#about">Skip to content</a>
   <div class="home-intro">
-    <header class="method-header">
-      <a class="method-header__brand" href="/">Urbit Development Institute</a>
+    <header class="method-header" id="top">
+      <a class="method-header__brand" href="/">
+        <picture>
+          <source media="(max-width: 767px)" srcset="/assets/udi.svg">
+          <img src="/assets/udi-lockup.svg" alt="Urbit Development Institute" width="148" height="48">
+        </picture>
+      </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/reports/">Reports</a><a href="/contribute/">Contribute</a>
-        <a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a>
+        <a class="donate-button" href="/donate/#financial">Donate <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <div class="hero" aria-labelledby="site-title">
@@ -94,17 +99,31 @@
     </div>
   </nav>
 
+  <details class="section-menu">
+    <summary><span class="visually-hidden">Page sections</span></summary>
+    <nav aria-label="On this page">
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#about">About</a>
+      <a href="#mission">Mission</a>
+      <a href="#initiatives">Initiatives</a>
+      <a href="#reports">Reports</a>
+      <a href="#support">Support</a>
+      <a href="#ecosystem-projects">Ecosystem projects</a>
+      <a href="#community-stats">Community stats</a>
+    </nav>
+  </details>
+  <script defer src="/sections.js"></script>
   <main>
     <section class="section content-section" id="about" aria-labelledby="about-title">
       <div class="section__label"><span>01</span><h2 id="about-title">About</h2></div>
-      <div class="section-body">
+      <div class="section-body reading-column">
         <p class="section-lead">Computing we can trust as AI grows more capable.</p>
         <div class="reading-copy">
           <p>The Urbit Development Institute (UDI) supports research and development for Urbit: an open source computing system people can own, operate, and build on. As artificial intelligence—and potentially superintelligence—spreads across computing, three properties of Urbit matter:</p>
-          <ol class="about-argument">
-            <li><h3>Identity for provenance and spam defense.</h3><p>Urbit gives every participant a persistent cryptographic identity. That identity layer helps establish where data comes from and gives people a basis for deciding whom to trust, accept messages from, or block as AI makes content and spam cheaper to produce.</p></li>
-            <li><h3>A network without a central provider.</h3><p>Urbit supports direct, peer-to-peer communication between independently operated nodes. As more computing concentrates in a few large providers, it offers a distributed alternative to infrastructure that makes an attractive target for exploits and a single point of failure for many users.</p></li>
-            <li><h3>A system small enough to audit.</h3><p>Urbit’s operating system and runtime comprise fewer than 250,000 lines of code, compared with more than 40 million in the Linux kernel source tree. A smaller system makes comprehensive review and hardening more tractable. Even with superintelligent tools, there is less code and complexity to account for.</p></li>
+          <ol class="disclosure-list">
+            <li><details><summary><h3>Identity for provenance and spam defense.</h3></summary><p>Urbit gives every participant a persistent cryptographic identity. That identity layer helps establish where data comes from and gives people a basis for deciding whom to trust, accept messages from, or block as AI makes content and spam cheaper to produce.</p></details></li>
+            <li><details><summary><h3>A network without a central provider.</h3></summary><p>Urbit supports direct, peer-to-peer communication between independently operated nodes. As more computing concentrates in a few large providers, it offers a distributed alternative to infrastructure that makes an attractive target for exploits and a single point of failure for many users.</p></details></li>
+            <li><details><summary><h3>A system small enough to audit.</h3></summary><p>Urbit’s operating system and runtime comprise fewer than 250,000 lines of code, compared with more than 40 million in the Linux kernel source tree. A smaller system makes comprehensive review and hardening more tractable. Even with superintelligent tools, there is less code and complexity to account for.</p></details></li>
           </ol>
         </div>
       </div>
@@ -112,7 +131,7 @@
 
     <section class="section content-section" id="mission" aria-labelledby="mission-title">
       <div class="section__label"><span>02</span><h2 id="mission-title">Mission</h2></div>
-      <div class="section-body">
+      <div class="section-body reading-column">
         <p class="section-lead">Make Urbit secure, dependable, and built to last.</p>
         <div class="reading-copy"><p>We work to improve the security and reliability of the Urbit stack while preserving the systems, applications, and data people already rely on.</p><p>We publish research and technical reviews so the wider community can examine the work and build on it.</p></div>
       </div>
@@ -126,13 +145,13 @@
           <p class="content-kicker">National Science Foundation proposal</p>
           <h3 class="section-lead">Urbit OS hardening.</h3>
           <div class="reading-copy"><p>UDI has submitted a full proposal to the National Science Foundation to strengthen Urbit’s runtime, Vere, and operating system, Arvo, and address failure modes that can leave a ship unable to recover. Funding has not been awarded.</p><p>Urbit is currently the largest public implementation of ‘Named Data Networking’ (NDN), a project previously developed through the NSF, and we look to expand this technology to ever more users in a concrete and tangible way.</p><p>The proposed work addresses five areas:</p></div>
-          <div class="risk-list">
-            <details><summary>Memory safety in the C runtime</summary><p>Address memory-corruption risks in the runtime’s manually managed memory arena, its use of host operating-system signals for control flow, and its hand-written network parsers.</p></details>
-            <details><summary>Agreement between jets and the specification</summary><p>Check that optimized native functions, called jets, agree with the formal specification they accelerate. Semantic differences must not silently produce divergent state or forks between peers.</p></details>
-            <details><summary>Remote denial of service and protocol robustness</summary><p>Harden packet handling against CPU exhaustion from unauthenticated traffic, crash loops from malformed input, decompression bombs, and desynchronized networking flow-state.</p></details>
-            <details><summary>Software supply chain and updates</summary><p>Develop a Software Bill of Materials (SBOM) and automated vulnerability tracking for external C dependencies. Work toward signed updates, atomic rollback, and an update process that does not depend on a single trusted authority peer.</p></details>
-            <details><summary>Crash consistency and recovery</summary><p>Improve the atomicity of event-log and state-snapshot writes so transient failures, such as exhausted memory or a full disk, do not escalate into permanent state corruption and a bricked ship.</p></details>
-          </div>
+          <ol class="disclosure-list">
+            <li><details><summary><h4>Memory safety in the C runtime</h4></summary><p>Address memory-corruption risks in the runtime’s manually managed memory arena, its use of host operating-system signals for control flow, and its hand-written network parsers.</p></details></li>
+            <li><details><summary><h4>Agreement between jets and the specification</h4></summary><p>Check that optimized native functions, called jets, agree with the formal specification they accelerate. Semantic differences must not silently produce divergent state or forks between peers.</p></details></li>
+            <li><details><summary><h4>Remote denial of service and protocol robustness</h4></summary><p>Harden packet handling against CPU exhaustion from unauthenticated traffic, crash loops from malformed input, decompression bombs, and desynchronized networking flow-state.</p></details></li>
+            <li><details><summary><h4>Software supply chain and updates</h4></summary><p>Develop a Software Bill of Materials (SBOM) and automated vulnerability tracking for external C dependencies. Work toward signed updates, atomic rollback, and an update process that does not depend on a single trusted authority peer.</p></details></li>
+            <li><details><summary><h4>Crash consistency and recovery</h4></summary><p>Improve the atomicity of event-log and state-snapshot writes so transient failures, such as exhausted memory or a full disk, do not escalate into permanent state corruption and a bricked ship.</p></details></li>
+          </ol>
         </article>
         <p class="content-kicker initiative-group">Infrastructure and continuity</p>
         <div class="work-list">
@@ -152,7 +171,7 @@
 
     <section class="section content-section" id="reports" aria-labelledby="reports-title">
       <div class="section__label"><span>04</span><h2 id="reports-title">Reports</h2></div>
-      <div class="section-body">
+      <div class="section-body reading-column">
         <p class="section-lead">Research that can be examined and built on.</p>
         <div class="reading-copy"><p>Find audits, security disclosures, and other technical reports as they are published.</p><p>Explore related technical work through the <a href="/reports/#journal">Urbit Systems Technical Journal</a> and <a href="/reports/#uips">Urbit Improvement Proposals</a>.</p></div>
         <a class="donate section-link" href="/reports/">Read the reports <span aria-hidden="true">↗</span></a>
@@ -164,20 +183,21 @@
       <div class="section-body">
         <p class="section-lead">Help build Urbit for the long term.</p>
         <div class="support-options">
-          <article><h3>Contribute.</h3><p>Find ways to get involved, offer AI inference resources, or tell us about a community project.</p><a class="donate" href="/contribute/">Ways to contribute <span aria-hidden="true">↗</span></a></article>
-          <article><h3>Donate.</h3><p>Donate in US Dollars, determine your giving strategy, or arrange crypto contributions and special gifts in a way that works for you.</p><div class="donation-actions"><a class="donate-button" href="/donate/#stripe">Donate <span aria-hidden="true">↗</span></a><a class="donate" href="/donate/">More Details <span aria-hidden="true">↗</span></a></div></article>
+          <article><h3>Contribute.</h3><p>Find ways to get involved, offer AI inference resources, or tell us about an ecosystem project.</p><a class="donate" href="/contribute/">Ways to contribute <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Donate.</h3><p>Donate in US Dollars, determine your giving strategy, or arrange crypto contributions and special gifts in a way that works for you.</p><div class="donation-actions"><a class="donate-button" href="/donate/#financial">Donate <span aria-hidden="true">↗</span></a><a class="donate" href="/donate/">More Details <span aria-hidden="true">↗</span></a></div></article>
         </div>
       </div>
     </section>
 
-    <section class="section content-section" id="community-projects" aria-labelledby="projects-title">
-      <div class="section__label"><span>06</span><h2 id="projects-title">Community projects</h2></div>
-      <div class="section-body">
+    <span id="community-projects" class="anchor-alias" aria-hidden="true"></span>
+    <section class="section content-section" id="ecosystem-projects" aria-labelledby="projects-title">
+      <div class="section__label"><span>06</span><h2 id="projects-title">Ecosystem projects</h2></div>
+      <div class="section-body reading-column">
         <p class="section-lead">A foundation for work across the ecosystem.</p>
-        <div class="reading-copy"><p>Urbit grows through the people building software, tools, and services around it. Explore public Hoon repositories, or share a project with UDI.</p></div>
+        <div class="reading-copy"><p>Urbit grows through the people building software, tools, and services around it. Browse public repositories or share a project with UDI.</p></div>
         <div class="link-list">
-          <a class="donate" href="https://github.com/search?q=language%3AHoon&amp;type=repositories" target="_blank" rel="noopener noreferrer">Explore public Hoon projects <span aria-hidden="true">↗</span></a>
-          <a class="donate" href="/contribute/#community-projects">Tell us what you’re building <span aria-hidden="true">↗</span></a>
+          <a class="donate" href="https://github.com/search?q=language%3AHoon&amp;type=repositories" target="_blank" rel="noopener noreferrer">Explore public repositories <span aria-hidden="true">↗</span></a>
+          <a class="donate" href="/contribute/#ecosystem-projects">Tell us what you’re building <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

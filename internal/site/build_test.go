@@ -75,6 +75,8 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 	for page, markers := range map[string][]string{
 		"index.html": {
 			`id="site-title" aria-label="Urbit Development Institute"`, "Explore the Urbit software stack",
+			`href="#mission"`, `href="#initiatives"`, `href="#support"`, `href="#community-stats"`,
+			`href="/contribute/#ecosystem-projects"`, "Explore public repositories",
 			`for="apps">01 Apps`, `for="arvo">02 Arvo`, `for="vere">03 Vere`,
 			`id="community-stats"`, `href="/methodology/"`, `href="https://network.urbit.org"`,
 			"Urbit OS hardening.", "submitted a full proposal", "Funding has not been awarded.",
@@ -82,7 +84,7 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 		},
 		"methodology/index.html": {"How the numbers are counted.", "All-time contributor", "Methodology v2026-08-12.1"},
 		"donate/index.html": {
-			`id="stripe"`, `id="crypto"`, `id="special-gifts"`,
+			`href="#financial">Financial</a>`, `id="crypto"`, `id="special-gifts"`,
 			`href="mailto:kenny@urbit.org?subject=`,
 			`<script async src="https://js.stripe.com/v3/buy-button.js"></script>`,
 			"<stripe-buy-button", `href="/tax-planner/"`, "subject to applicable limits",
@@ -95,18 +97,56 @@ func TestProductionTemplatesRenderSiteRoutes(t *testing.T) {
 			"We’re developing a guide", `id="how-to"`, `id="ai-inference"`, `id="community-projects"`,
 			`href="mailto:kenny@urbit.org?subject=`,
 		},
-		"tax-planner/index.html": {`id="stripe"`, "<stripe-buy-button", `id="donationLink"`},
+		"tax-planner/index.html": {`href="#financial">Donate</a>`, "<stripe-buy-button", `id="donationLink"`},
 	} {
 		contents, err := os.ReadFile(filepath.Join(output, page))
 		if err != nil {
 			t.Fatal(err)
 		}
-		for _, want := range append(markers, `class="donate-button" href="/donate/#stripe"`) {
+		for _, want := range append(markers,
+			`srcset="/assets/udi.svg"`,
+			`src="/assets/udi-lockup.svg" alt="Urbit Development Institute"`,
+			`href="/favicon.svg"`,
+			`class="donate-button" href="/donate/#financial"`,
+			`src="/sections.js"`,
+		) {
 			if !strings.Contains(string(contents), want) {
 				t.Errorf("%s missing site content %q", page, want)
 			}
 		}
-		for _, unwanted := range []string{"active contributor", "/support/"} {
+		_, menu, found := strings.Cut(string(contents), `<details class="section-menu">`)
+		menu, _, closed := strings.Cut(menu, "</details>")
+		if !found || !closed || !strings.Contains(menu, `href="#top"`) {
+			t.Errorf("%s missing section navigation", page)
+		}
+		for _, link := range strings.Split(menu, `href="#`)[1:] {
+			id, _, _ := strings.Cut(link, `"`)
+			if strings.Count(string(contents), `id="`+id+`"`) != 1 {
+				t.Errorf("%s needs one destination for section link #%s", page, id)
+			}
+		}
+		if page == "donate/index.html" || page == "tax-planner/index.html" {
+			if !strings.Contains(menu, `href="#financial"`) ||
+				!strings.Contains(string(contents), `id="stripe" class="anchor-alias"`) {
+				t.Errorf("%s should link to financial donations and retain the previous anchor", page)
+			}
+		}
+		if page == "index.html" || page == "contribute/index.html" {
+			if !strings.Contains(menu, `href="#ecosystem-projects">Ecosystem projects</a>`) ||
+				!strings.Contains(string(contents), `id="community-projects" class="anchor-alias"`) {
+				t.Errorf("%s should link to ecosystem projects and retain the previous anchor", page)
+			}
+		}
+		if page == "index.html" {
+			for id, count := range map[string]int{"about": 3, "initiatives": 5} {
+				_, section, _ := strings.Cut(string(contents), `id="`+id+`"`)
+				section, _, _ = strings.Cut(section, "</section>")
+				if !strings.Contains(section, `class="disclosure-list"`) || strings.Count(section, "<details>") != count {
+					t.Errorf("%s should have %d collapsible topics", id, count)
+				}
+			}
+		}
+		for _, unwanted := range []string{"active contributor", "/support/", "#stripe"} {
 			if strings.Contains(strings.ToLower(string(contents)), unwanted) {
 				t.Errorf("%s still contains %q", page, unwanted)
 			}
